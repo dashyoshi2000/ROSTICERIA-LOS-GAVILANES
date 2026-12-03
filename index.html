@@ -438,9 +438,9 @@
   .december-promo-cta{width:100%;justify-content:center}
 }
 
-/* Caída continua y suave de nieve y destellos navideños */
+/* Caída continua y suave de nieve */
 .december-scene{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden}
-.december-scene .flake{position:absolute;top:-8vh;left:var(--x);font-size:var(--s);opacity:0;filter:drop-shadow(0 2px 4px rgba(15,23,42,.45));animation:snow-fall var(--dur) ease-in-out var(--delay) infinite;will-change:transform,opacity}
+.december-scene .flake{position:absolute;top:-8vh;left:var(--x);font-size:var(--s);color:#fff;opacity:0;text-shadow:0 0 6px rgba(255,255,255,.75);filter:drop-shadow(0 2px 4px rgba(15,23,42,.35));animation:snow-fall var(--dur) linear var(--delay) infinite;will-change:transform,opacity}
 @keyframes snow-fall{
 0%{transform:translate(0,0) rotate(0deg);opacity:0}
 10%{opacity:.9}
@@ -474,11 +474,78 @@
         :root[data-theme="dark"] .phone-list a { background:#39243e; color:#ffe4e6; border-color:#a78bfa; }
         :root[data-theme="dark"] .phone-list a:hover { background:#4c3151; }
         @media(max-width:760px) { .road-notice {margin:38px 16px 0;padding:22px 18px;gap:12px}.road-notice-icon{font-size:2rem}.phone-list{grid-template-columns:1fr}.info-item{padding:20px 16px;gap:12px} }
+
+        /* Botón flotante de música (Play / Pausa) */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: #881337;
+            border: 2px solid #be123c;
+            border-radius: 999px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .music-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        }
+        .music-toggle:focus-visible {
+            outline: 3px solid #facc15;
+            outline-offset: 3px;
+        }
+        .music-toggle.is-playing {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: #fef9c3;
+            border-color: #fbbf24;
+            animation: music-pulse 2.4s ease-in-out infinite;
+        }
+        @keyframes music-pulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35), 0 0 0 0 rgba(251, 191, 36, 0.45); }
+            50% { box-shadow: 0 6px 24px rgba(220, 38, 38, 0.45), 0 0 0 8px rgba(251, 191, 36, 0); }
+        }
+        :root[data-december="on"] .music-toggle:not(.is-playing) {
+            background: #14532d;
+            color: #fef9c3;
+            border-color: #fbbf24;
+        }
+        :root[data-theme="dark"] .music-toggle:not(.is-playing) {
+            background: #1e293b;
+            color: #fff;
+            border-color: #fda4af;
+        }
+        :root[data-theme="dark"][data-december="on"] .music-toggle:not(.is-playing) {
+            background: #14532d;
+            color: #fef9c3;
+            border-color: #fbbf24;
+        }
+        @media(max-width:480px) {
+            .music-toggle {
+                bottom: 14px;
+                right: 14px;
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .music-toggle.is-playing { animation: none; }
+        }
 </style>
 <script>try{if(localStorage.getItem('gavilanes-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><script>document.documentElement.dataset.december='on';</script></head>
 
-<body><div class="december-scene" aria-hidden="true"><span class="flake" style="--x:59vw;--s:32px;--dur:9.1s;--delay:0.20s;--sway:6vw">❄️</span><span class="flake" style="--x:49vw;--s:26px;--dur:9.6s;--delay:0.48s;--sway:-4vw">✨</span><span class="flake" style="--x:25vw;--s:30px;--dur:8.2s;--delay:0.76s;--sway:8vw">❄️</span><span class="flake" style="--x:18vw;--s:22px;--dur:8.4s;--delay:1.04s;--sway:-4vw">❅</span><span class="flake" style="--x:13vw;--s:32px;--dur:8.9s;--delay:1.32s;--sway:-6vw">❄️</span><span class="flake" style="--x:78vw;--s:28px;--dur:9.4s;--delay:1.60s;--sway:8vw">✨</span><span class="flake" style="--x:85vw;--s:24px;--dur:8.4s;--delay:1.88s;--sway:8vw">❄️</span><span class="flake" style="--x:10vw;--s:20px;--dur:7.2s;--delay:2.16s;--sway:-4vw">❅</span><span class="flake" style="--x:74vw;--s:22px;--dur:8.8s;--delay:2.44s;--sway:4vw">❄️</span><span class="flake" style="--x:58vw;--s:30px;--dur:9.0s;--delay:2.72s;--sway:8vw">✨</span><span class="flake" style="--x:31vw;--s:26px;--dur:8.0s;--delay:3.00s;--sway:-6vw">❄️</span><span class="flake" style="--x:63vw;--s:25px;--dur:7.9s;--delay:3.28s;--sway:8vw">❅</span><span class="flake" style="--x:12vw;--s:26px;--dur:7.6s;--delay:3.56s;--sway:-4vw">❄️</span><span class="flake" style="--x:67vw;--s:24px;--dur:7.0s;--delay:3.84s;--sway:8vw">✨</span><span class="flake" style="--x:15vw;--s:29px;--dur:7.4s;--delay:4.12s;--sway:4vw">❄️</span><span class="flake" style="--x:51vw;--s:21px;--dur:9.4s;--delay:4.40s;--sway:-6vw">❅</span><span class="flake" style="--x:29vw;--s:25px;--dur:9.3s;--delay:4.68s;--sway:-6vw">❄️</span><span class="flake" style="--x:62vw;--s:28px;--dur:9.4s;--delay:4.96s;--sway:6vw">✨</span><span class="flake" style="--x:55vw;--s:22px;--dur:8.2s;--delay:5.24s;--sway:-4vw">❄️</span><span class="flake" style="--x:88vw;--s:26px;--dur:7.5s;--delay:5.52s;--sway:4vw">❅</span><span class="flake" style="--x:44vw;--s:20px;--dur:9.4s;--delay:5.80s;--sway:-6vw">❄️</span><span class="flake" style="--x:19vw;--s:24px;--dur:8.6s;--delay:6.08s;--sway:-6vw">✨</span></div>
+<body><div class="december-scene" aria-hidden="true"><span class="flake" style="--x:4vw;--s:18px;--dur:17.5s;--delay:-3.8s;--sway:4vw">❄&#xFE0E;</span><span class="flake" style="--x:9vw;--s:14px;--dur:20.5s;--delay:-11.4s;--sway:-3vw">❅</span><span class="flake" style="--x:14vw;--s:24px;--dur:16.0s;--delay:-2.4s;--sway:5vw">❆</span><span class="flake" style="--x:19vw;--s:16px;--dur:19.0s;--delay:-8.8s;--sway:-4vw">❅</span><span class="flake" style="--x:24vw;--s:22px;--dur:17.0s;--delay:-13.2s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:29vw;--s:15px;--dur:22.0s;--delay:-6.5s;--sway:-5vw">❅</span><span class="flake" style="--x:34vw;--s:26px;--dur:15.5s;--delay:-1.7s;--sway:4vw">❆</span><span class="flake" style="--x:39vw;--s:17px;--dur:19.8s;--delay:-10.4s;--sway:-3vw">❅</span><span class="flake" style="--x:44vw;--s:20px;--dur:18.0s;--delay:-14.8s;--sway:5vw">❄&#xFE0E;</span><span class="flake" style="--x:49vw;--s:13px;--dur:21.2s;--delay:-5.1s;--sway:-4vw">❅</span><span class="flake" style="--x:54vw;--s:25px;--dur:16.4s;--delay:-11.0s;--sway:6vw">❆</span><span class="flake" style="--x:59vw;--s:18px;--dur:18.8s;--delay:-3.0s;--sway:-5vw">❅</span><span class="flake" style="--x:64vw;--s:22px;--dur:17.2s;--delay:-7.9s;--sway:4vw">❄&#xFE0E;</span><span class="flake" style="--x:69vw;--s:15px;--dur:21.6s;--delay:-14.4s;--sway:-3vw">❅</span><span class="flake" style="--x:74vw;--s:27px;--dur:15.8s;--delay:-5.7s;--sway:5vw">❆</span><span class="flake" style="--x:79vw;--s:16px;--dur:19.4s;--delay:-9.5s;--sway:-4vw">❅</span><span class="flake" style="--x:84vw;--s:21px;--dur:16.8s;--delay:-0.9s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:89vw;--s:14px;--dur:20.8s;--delay:-12.4s;--sway:-3vw">❅</span><span class="flake" style="--x:94vw;--s:23px;--dur:16.6s;--delay:-4.4s;--sway:4vw">❆</span><span class="flake" style="--x:7vw;--s:20px;--dur:18.4s;--delay:-7.3s;--sway:5vw">❆</span><span class="flake" style="--x:16vw;--s:13px;--dur:22.4s;--delay:-15.6s;--sway:-4vw">❅</span><span class="flake" style="--x:27vw;--s:19px;--dur:17.8s;--delay:-3.3s;--sway:3vw">❄&#xFE0E;</span><span class="flake" style="--x:37vw;--s:24px;--dur:16.2s;--delay:-11.3s;--sway:-5vw">❆</span><span class="flake" style="--x:47vw;--s:16px;--dur:20.0s;--delay:-6.8s;--sway:4vw">❅</span><span class="flake" style="--x:57vw;--s:14px;--dur:21.8s;--delay:-13.8s;--sway:-3vw">❅</span><span class="flake" style="--x:67vw;--s:21px;--dur:17.0s;--delay:-1.5s;--sway:5vw">❄&#xFE0E;</span><span class="flake" style="--x:77vw;--s:18px;--dur:19.2s;--delay:-8.4s;--sway:-4vw">❆</span><span class="flake" style="--x:87vw;--s:25px;--dur:16.3s;--delay:-5.3s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:96vw;--s:15px;--dur:20.4s;--delay:-10.8s;--sway:-3vw">❅</span><span class="flake" style="--x:12vw;--s:28px;--dur:15.2s;--delay:-6.1s;--sway:4vw">❆</span><span class="flake" style="--x:52vw;--s:23px;--dur:17.4s;--delay:-13.0s;--sway:-5vw">❄&#xFE0E;</span><span class="flake" style="--x:82vw;--s:17px;--dur:18.9s;--delay:-2.0s;--sway:3vw">❆</span></div>
 <button type="button" id="themeToggle" class="theme-toggle" aria-label="Activar tema oscuro" aria-pressed="false">🌙 Modo oscuro</button>
+<audio id="bgMusic" src="musica_navidad.mp3" loop preload="auto"></audio>
+<button type="button" id="musicToggle" class="music-toggle" aria-label="Reproducir música de fondo" aria-pressed="false">▶️ Música</button>
 
     <header class="hero">
         <div class="christmas-lights" aria-hidden="true">
@@ -630,6 +697,61 @@
 
 <script>
 (()=>{const b=document.getElementById('themeToggle');function setTheme(dark){if(dark)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;b.textContent=dark?'☀️ Modo claro':'🌙 Modo oscuro';b.setAttribute('aria-label',dark?'Activar tema claro':'Activar tema oscuro');b.setAttribute('aria-pressed',String(dark))}setTheme(document.documentElement.dataset.theme==='dark');b.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);try{localStorage.setItem('gavilanes-theme',dark?'dark':'light')}catch(e){}})})();
+(()=>{
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicToggle');
+    if (!audio || !btn) return;
+    audio.volume = 0.5;
+    let userPaused = false;
+
+    function updateUI(playing) {
+        btn.classList.toggle('is-playing', playing);
+        btn.textContent = playing ? '⏸️ Pausar música' : '▶️ Música';
+        btn.setAttribute('aria-label', playing ? 'Pausar música de fondo' : 'Reproducir música de fondo');
+        btn.setAttribute('aria-pressed', String(playing));
+    }
+
+    audio.addEventListener('play', () => updateUI(true));
+    audio.addEventListener('pause', () => updateUI(false));
+
+    function tryAutoplay() {
+        if (userPaused || !audio.paused) return;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+            p.then(() => {
+                removeUnlockListeners();
+            }).catch(() => {
+                updateUI(false);
+            });
+        }
+    }
+
+    function onFirstInteraction(e) {
+        if (userPaused || e.target === btn || btn.contains(e.target)) return;
+        tryAutoplay();
+    }
+
+    function removeUnlockListeners() {
+        document.removeEventListener('pointerdown', onFirstInteraction);
+        document.removeEventListener('keydown', onFirstInteraction);
+    }
+
+    document.addEventListener('pointerdown', onFirstInteraction);
+    document.addEventListener('keydown', onFirstInteraction);
+
+    btn.addEventListener('click', () => {
+        removeUnlockListeners();
+        if (audio.paused) {
+            userPaused = false;
+            audio.play().catch(() => updateUI(false));
+        } else {
+            userPaused = true;
+            audio.pause();
+        }
+    });
+
+    tryAutoplay();
+})();
 </script></body>
 
 </html>
