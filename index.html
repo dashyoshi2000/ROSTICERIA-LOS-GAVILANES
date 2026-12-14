@@ -8,6 +8,7 @@
     <meta name="description"
         content="Rosticería Los Gavilanes — tu local de confianza para pollo rostizado, piernas de pavo, pescuesos, tortillas y refrescos en Nextlalpan.">
     <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #e11d48;
@@ -25,7 +26,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: var(--font-body);
+            font-family: 'Outfit', sans-serif;
         }
 
         body {
@@ -365,6 +366,91 @@
 :root[data-theme="dark"] .cta-button:hover{background:#9f1239}
 @media(max-width:480px){.theme-toggle{top:10px;right:10px;padding:9px 12px;font-size:14px}}
 
+/* Diciembre: Navidad, posadas, luces, nieve y fiestas de fin de año */
+:root[data-december="on"]{--primary:#dc2626;--primary-hover:#b91c1c;--light:#fdfbf7;--dark:#14281d;--glass-bg:rgba(255,253,248,.94);--glass-border:rgba(251,191,36,.55)}
+.december-ribbon{display:none;padding:16px 20px;text-align:center;background:linear-gradient(90deg,#991b1b,#14532d,#991b1b);color:#fef9c3;font-weight:700;font-size:clamp(15px,2.2vw,21px);border-top:2px solid #fbbf24;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(20,83,45,.28);letter-spacing:.3px}
+:root[data-december="on"] .december-ribbon{display:block}
+
+/* Serie de luces navideñas en la parte superior del Hero */
+.christmas-lights{display:none;position:absolute;top:0;left:0;right:0;z-index:3;justify-content:space-around;padding:0 12px;pointer-events:none;overflow:hidden;height:52px}
+:root[data-december="on"] .christmas-lights{display:flex}
+.christmas-lights::before{content:'';position:absolute;top:8px;left:0;right:0;height:3px;background:rgba(20,83,45,.85);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.light-bulb{position:relative;top:10px;width:14px;height:22px;border-radius:50% 50% 55% 55%;background:var(--bulb-color,#fbbf24);box-shadow:0 0 12px 3px var(--bulb-color,#fbbf24);animation:twinkle 2.2s ease-in-out infinite alternate}
+.light-bulb::before{content:'';position:absolute;top:-5px;left:3px;width:8px;height:6px;border-radius:2px 2px 0 0;background:#1f2937}
+.light-bulb:nth-child(even){animation-delay:.7s}
+.light-bulb:nth-child(3n){animation-delay:1.3s}
+@keyframes twinkle{0%{opacity:.55;transform:scale(.94);filter:brightness(.85)}100%{opacity:1;transform:scale(1.06);filter:brightness(1.25)}}
+
+.december-decoration{display:none;position:absolute;z-index:2;left:0;right:0;top:52px;pointer-events:none;justify-content:space-around;font-size:clamp(24px,3.8vw,42px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
+:root[data-december="on"] .december-decoration{display:flex}
+.december-decoration span{animation:float-winter 4s ease-in-out infinite alternate}
+.december-decoration span:nth-child(even){animation-delay:1.2s}
+@keyframes float-winter{0%{transform:translateY(0) rotate(-6deg)}100%{transform:translateY(8px) rotate(6deg)}}
+
+:root[data-december="on"] .hero::before{background:linear-gradient(135deg,rgba(15,41,28,.18),rgba(153,27,27,.14),rgba(15,23,42,.22))}
+:root[data-december="on"] .glass-card{border:2px solid rgba(251,191,36,.6);box-shadow:0 18px 50px rgba(20,40,29,.35)}
+:root[data-december="on"] .products-section{background:linear-gradient(135deg,#fef2f2,#f0fdf4,#fefce8);border-top:2px solid #dc2626}
+:root[data-december="on"] .badge{background:linear-gradient(135deg,#14532d,#166534);color:#fef08a;border:1px solid #fbbf24;box-shadow:0 2px 10px rgba(20,83,45,.25)}
+:root[data-december="on"] .rating{color:#b45309}
+:root[data-december="on"] .cta-button{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;box-shadow:0 8px 25px rgba(185,28,28,.4)}
+:root[data-december="on"] .cta-button:hover{background:linear-gradient(135deg,#b91c1c,#991b1b)}
+:root[data-december="on"] .hero-cta-actions .cta-maps{background:#14532d;border:1px solid #fbbf24}
+:root[data-december="on"] .hero-cta-actions .cta-maps:hover{background:#0f3d24}
+:root[data-december="on"] .info-icon{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+:root[data-december="on"] .info-item:nth-child(2) .info-icon{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+:root[data-december="on"] .info-item:nth-child(3) .info-icon{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+
+/* Tarjeta destacada de Especiales de Diciembre */
+.december-promo-banner{display:none;background:linear-gradient(135deg,#991b1b 0%,#14532d 62%,#0f3d24 100%);color:#fffdf7;border-radius:26px;padding:34px 36px;margin-bottom:44px;border:2px solid #fbbf24;box-shadow:0 16px 36px rgba(20,83,45,.24);position:relative;overflow:hidden}
+:root[data-december="on"] .december-promo-banner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.december-promo-content{flex:1 1 480px}
+.december-promo-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.2);border:1px solid #fbbf24;color:#fef08a;padding:5px 14px;border-radius:999px;font-size:.88rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.december-promo-content h3{font-size:clamp(1.5rem,2.6vw,2.1rem);color:#fef9c3;margin-bottom:10px;line-height:1.2}
+.december-promo-content p{color:#ecfdf5;font-size:1.08rem;line-height:1.6;margin-bottom:16px}
+.december-promo-highlights{display:flex;flex-wrap:wrap;gap:10px}
+.december-promo-pill{background:rgba(255,255,255,.14);border:1px solid rgba(254,240,138,.45);color:#fffdf7;padding:7px 14px;border-radius:12px;font-size:.95rem;font-weight:600}
+.december-promo-cta{display:inline-flex;align-items:center;gap:10px;background:#fbbf24;color:#450a0a;font-weight:800;font-size:1.08rem;padding:15px 28px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s ease,background .25s ease;white-space:nowrap}
+.december-promo-cta:hover{background:#f59e0b;transform:translateY(-3px)}
+
+/* Etiquetas de temporada en las tarjetas de productos */
+.seasonal-tag{display:none;margin-bottom:12px;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#dcfce7;color:#14532d;border:1px solid #16a34a}
+:root[data-december="on"] .seasonal-tag{display:inline-block}
+:root[data-december="on"] .product-card.seasonal-star{border:2px solid #dc2626;background:linear-gradient(180deg,#ffffff,#fef2f2)}
+
+:root[data-theme="dark"][data-december="on"]{--light:#0b1612;--dark:#f8fafc;--glass-bg:rgba(15,31,24,.94)}
+:root[data-theme="dark"][data-december="on"] .products-section{background:linear-gradient(135deg,#180e12,#0f2419,#151c28);border-top-color:#fbbf24}
+:root[data-theme="dark"][data-december="on"] .product-card,
+:root[data-theme="dark"][data-december="on"] .info-item{background:#13261f;border-color:#15803d}
+:root[data-theme="dark"][data-december="on"] .product-card.seasonal-star{background:linear-gradient(180deg,#261519,#13261f);border-color:#fbbf24}
+:root[data-theme="dark"][data-december="on"] .seasonal-tag{background:#14532d;color:#fef08a;border-color:#fbbf24}
+:root[data-theme="dark"][data-december="on"] .product-card h3,
+:root[data-theme="dark"][data-december="on"] .info-text h3,
+:root[data-theme="dark"][data-december="on"] .products-title{color:#fefce8}
+:root[data-theme="dark"][data-december="on"] .product-card p,
+:root[data-theme="dark"][data-december="on"] .info-text p,
+:root[data-theme="dark"][data-december="on"] .products-subtitle{color:#d1fae5}
+:root[data-theme="dark"][data-december="on"] .rating{color:#fbbf24}
+:root[data-theme="dark"][data-december="on"] .badge{background:linear-gradient(135deg,#991b1b,#14532d);color:#fef08a}
+@media(max-width:600px){
+  .december-decoration{top:58px;font-size:22px}
+  .light-bulb{width:10px;height:16px}
+  .december-promo-banner{padding:24px 20px}
+  .december-promo-cta{width:100%;justify-content:center}
+}
+
+/* Caída continua y suave de nieve */
+.december-scene{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden}
+.december-scene .flake{position:absolute;top:-8vh;left:var(--x);font-size:var(--s);color:#fff;opacity:0;text-shadow:0 0 6px rgba(255,255,255,.75);filter:drop-shadow(0 2px 4px rgba(15,23,42,.35));animation:snow-fall var(--dur) linear var(--delay) infinite;will-change:transform,opacity}
+@keyframes snow-fall{
+0%{transform:translate(0,0) rotate(0deg);opacity:0}
+10%{opacity:.9}
+35%{transform:translate(var(--sway),34vh) rotate(115deg)}
+65%{transform:translate(calc(var(--sway) * -1),70vh) rotate(235deg)}
+88%{opacity:.85}
+100%{transform:translate(var(--sway),112vh) rotate(360deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.december-scene,.light-bulb,.december-decoration span{animation:none!important}.december-scene{display:none}}
+
 .hero-cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: center; }
         .hero-cta-actions .cta-button { padding: 14px 24px; font-size: 1rem; }
         .hero-cta-actions .cta-maps { background: #334155; color: #fff; box-shadow: 0 8px 25px #0003; }
@@ -389,390 +475,111 @@
         :root[data-theme="dark"] .phone-list a:hover { background:#4c3151; }
         @media(max-width:760px) { .road-notice {margin:38px 16px 0;padding:22px 18px;gap:12px}.road-notice-icon{font-size:2rem}.phone-list{grid-template-columns:1fr}.info-item{padding:20px 16px;gap:12px} }
 
-        :root {
-            color-scheme: light;
-            --primary: #b4233b;
-            --primary-hover: #8f1d30;
-            --dark: #252525;
-            --light: #fffaf3;
-            --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            --space-1: 0.5rem;
-            --space-2: 1rem;
-            --space-3: 1.5rem;
-            --space-4: 2rem;
-            --surface: #fff;
-            --muted: #5b6068;
-            --border: #e6e1d8;
-            --radius-card: 1.25rem;
-            --shadow-card: 0 8px 24px rgb(34 27 16 / 8%);
-        }
-
-        body {
-            background: var(--light);
-            color: var(--dark);
-        }
-
-        .hero {
-            min-height: 34rem;
-            height: min(72svh, 48rem);
-            padding: 5rem 1rem 2rem;
-        }
-
-        .glass-card {
-            width: min(100%, 42rem);
-            padding: clamp(1.5rem, 5vw, 3rem);
-            border-radius: var(--radius-card);
-        }
-
-        h1 {
-            font-size: clamp(2.4rem, 7vw, 4rem);
-        }
-
-        p.description {
-            max-width: 34rem;
-            margin-inline: auto;
-            color: #444b55;
-            font-size: clamp(1rem, 2.5vw, 1.2rem);
-        }
-
-        .content-section,
-        .products-inner {
-            width: min(100%, 76rem);
-            padding-inline: clamp(1rem, 4vw, 2rem);
-        }
-
-        .content-section {
-            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-            gap: clamp(1.5rem, 4vw, 3rem);
-            padding-block: clamp(3rem, 7vw, 6rem);
-        }
-
-        .info-item,
-        .product-card,
-        .map-wrapper {
-            border: 1px solid var(--border);
-            border-radius: var(--radius-card);
-            box-shadow: var(--shadow-card);
-        }
-
-        .info-item {
-            gap: var(--space-3);
-            padding: clamp(1rem, 3vw, 1.5rem);
-        }
-
-        .map-container {
-            height: clamp(20rem, 42vw, 34rem);
-            background: #f1eee8;
-        }
-
-        .map-container iframe {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-        }
-
-        .map-skeleton {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 1rem;
-            padding: clamp(1rem, 5vw, 2.5rem);
-            background: #f6f3ed;
-        }
-
-        .map-skeleton[hidden],
-        .map-fallback[hidden] {
-            display: none !important;
-        }
-
-        .skeleton-block {
-            display: block;
-            border-radius: 0.5rem;
-            background: linear-gradient(100deg, #e6e1d8 25%, #f5f2ec 45%, #e6e1d8 65%);
-            background-size: 200% 100%;
-            animation: skeleton-shimmer 1.6s ease-in-out infinite;
-        }
-
-        .skeleton-map {
-            width: 100%;
-            height: 55%;
-            border-radius: 0.75rem;
-        }
-
-        .skeleton-map-line {
-            width: min(70%, 18rem);
-            height: 1rem;
-        }
-
-        .skeleton-map-line.short {
-            width: min(42%, 11rem);
-        }
-
-        @keyframes skeleton-shimmer {
-            to { background-position: -200% 0; }
-        }
-
-        .map-fallback {
-            position: absolute;
-            inset: auto 1rem 1rem;
-            z-index: 2;
-            margin: 0;
-            padding: 1rem;
-            border-radius: 0.75rem;
-            background: var(--surface);
-            color: var(--dark);
-            box-shadow: var(--shadow-card);
-            text-align: center;
-        }
-
-        .map-fallback a {
-            display: inline-block;
-            margin-inline-start: 0.25rem;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .map-link {
+        /* Botón flotante de música (Play / Pausa) */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
             display: inline-flex;
-            min-height: 2.75rem;
             align-items: center;
-            margin: 0.75rem 0.5rem 0;
-            color: var(--primary);
+            gap: 8px;
+            background: #fff;
+            color: #881337;
+            border: 2px solid #be123c;
+            border-radius: 999px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 15px;
             font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
-
-        .products-section {
-            padding-block: clamp(3rem, 7vw, 5rem);
-            background: #fff3e8;
-            border-color: var(--border);
+        .music-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
         }
-
-        .products-title {
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-        }
-
-        .products-subtitle {
-            margin-bottom: clamp(1.5rem, 4vw, 3rem);
-            color: var(--muted);
-            font-size: 1rem;
-        }
-
-        .products-grid {
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-            gap: var(--space-2);
-        }
-
-        .product-card {
-            padding: clamp(1.25rem, 3vw, 2rem);
-            border-bottom: 1px solid var(--border);
-            text-align: left;
-        }
-
-        .product-card h3 {
-            margin-bottom: var(--space-1);
-        }
-
-        .theme-toggle {
-            top: 1rem;
-            right: 1rem;
-            padding: 0.65rem 1rem;
-            border-radius: 0.75rem;
-            background: var(--surface);
-            color: var(--primary);
-            box-shadow: var(--shadow-card);
-        }
-
-        .theme-toggle:hover {
-            background: #fff3e8;
-        }
-
-        .theme-toggle:active {
-            transform: translateY(1px);
-        }
-
-        .rating {
-            color: #854d0e;
-        }
-
-        .cta-button,
-        .phone-list a {
-            min-height: 2.875rem;
-            border-radius: 0.75rem;
-            transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
-        }
-
-        .cta-button:active,
-        .phone-list a:active {
-            transform: translateY(1px);
-        }
-
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid #125b84;
+        .music-toggle:focus-visible {
+            outline: 3px solid #facc15;
             outline-offset: 3px;
         }
-
-        button:disabled,
-        [aria-disabled="true"] {
-            cursor: not-allowed;
-            opacity: 0.55;
+        .music-toggle.is-playing {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: #fef9c3;
+            border-color: #fbbf24;
+            animation: music-pulse 2.4s ease-in-out infinite;
         }
-
-        :root[data-theme="dark"] {
-            color-scheme: dark;
-            --light: #111827;
-            --dark: #f9fafb;
-            --surface: #1f2937;
-            --muted: #cbd5e1;
-            --border: #475569;
-            --shadow-card: 0 8px 24px rgb(0 0 0 / 20%);
+        @keyframes music-pulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35), 0 0 0 0 rgba(251, 191, 36, 0.45); }
+            50% { box-shadow: 0 6px 24px rgba(220, 38, 38, 0.45), 0 0 0 8px rgba(251, 191, 36, 0); }
         }
-
-        :root[data-theme="dark"] body,
-        :root[data-theme="dark"] .products-section {
-            background: var(--light);
-            color: var(--dark);
+        :root[data-december="on"] .music-toggle:not(.is-playing) {
+            background: #14532d;
+            color: #fef9c3;
+            border-color: #fbbf24;
         }
-
-        :root[data-theme="dark"] .info-item,
-        :root[data-theme="dark"] .product-card,
-        :root[data-theme="dark"] .map-wrapper,
-        :root[data-theme="dark"] footer,
-        :root[data-theme="dark"] .theme-toggle {
-            background: var(--surface);
-            color: var(--dark);
-            border-color: var(--border);
+        :root[data-theme="dark"] .music-toggle:not(.is-playing) {
+            background: #1e293b;
+            color: #fff;
+            border-color: #fda4af;
         }
-
-        :root[data-theme="dark"] .info-text h3,
-        :root[data-theme="dark"] .product-card h3,
-        :root[data-theme="dark"] .products-title,
-        :root[data-theme="dark"] p.description {
-            color: var(--dark);
+        :root[data-theme="dark"][data-december="on"] .music-toggle:not(.is-playing) {
+            background: #14532d;
+            color: #fef9c3;
+            border-color: #fbbf24;
         }
-
-        :root[data-theme="dark"] .info-text p,
-        :root[data-theme="dark"] .product-card p,
-        :root[data-theme="dark"] .products-subtitle,
-        :root[data-theme="dark"] footer {
-            color: var(--muted);
-        }
-
-        :root[data-theme="dark"] .map-skeleton {
-            background: #1f2937;
-        }
-
-        :root[data-theme="dark"] .skeleton-block {
-            background: linear-gradient(100deg, #374151 25%, #4b5563 45%, #374151 65%);
-            background-size: 200% 100%;
-        }
-
-        :root[data-theme="dark"] .rating {
-            color: #fbbf24;
-        }
-
-        :root[data-theme="dark"] .map-fallback a {
-            color: #fda4af;
-        }
-
-        :root[data-theme="dark"] .map-link {
-            color: #fda4af;
-        }
-
-        @media (max-width: 900px) {
-            .content-section {
-                grid-template-columns: minmax(0, 1fr);
+        @media(max-width:480px) {
+            .music-toggle {
+                bottom: 14px;
+                right: 14px;
+                padding: 10px 14px;
+                font-size: 14px;
             }
         }
-
-        @media (max-width: 600px) {
-            .hero {
-                min-height: 34rem;
-                height: auto;
-                padding: 5rem 1rem 2rem;
-            }
-
-            .glass-card {
-                width: 100%;
-                transform: none;
-            }
-
-            .hero-cta-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .hero-cta-actions .cta-button {
-                width: 100%;
-            }
-
-            .content-section {
-                padding-block: 2.5rem;
-            }
-
-            .map-container {
-                height: 22rem;
-            }
-
-            .products-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .product-card {
-                padding: 1.25rem 1rem;
-            }
-
-            .product-emoji {
-                font-size: 2.5rem;
-            }
-
-            .phone-list {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 360px) {
-            .products-grid,
-            .phone-list {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
+        @media(prefers-reduced-motion:reduce) {
+            .music-toggle.is-playing { animation: none; }
         }
 </style>
-<script src="app.js" defer></script></head>
+<script>try{if(localStorage.getItem('gavilanes-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><script>document.documentElement.dataset.december='on';</script></head>
 
-<body>
+<body><div class="december-scene" aria-hidden="true"><span class="flake" style="--x:4vw;--s:18px;--dur:17.5s;--delay:-3.8s;--sway:4vw">❄&#xFE0E;</span><span class="flake" style="--x:9vw;--s:14px;--dur:20.5s;--delay:-11.4s;--sway:-3vw">❅</span><span class="flake" style="--x:14vw;--s:24px;--dur:16.0s;--delay:-2.4s;--sway:5vw">❆</span><span class="flake" style="--x:19vw;--s:16px;--dur:19.0s;--delay:-8.8s;--sway:-4vw">❅</span><span class="flake" style="--x:24vw;--s:22px;--dur:17.0s;--delay:-13.2s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:29vw;--s:15px;--dur:22.0s;--delay:-6.5s;--sway:-5vw">❅</span><span class="flake" style="--x:34vw;--s:26px;--dur:15.5s;--delay:-1.7s;--sway:4vw">❆</span><span class="flake" style="--x:39vw;--s:17px;--dur:19.8s;--delay:-10.4s;--sway:-3vw">❅</span><span class="flake" style="--x:44vw;--s:20px;--dur:18.0s;--delay:-14.8s;--sway:5vw">❄&#xFE0E;</span><span class="flake" style="--x:49vw;--s:13px;--dur:21.2s;--delay:-5.1s;--sway:-4vw">❅</span><span class="flake" style="--x:54vw;--s:25px;--dur:16.4s;--delay:-11.0s;--sway:6vw">❆</span><span class="flake" style="--x:59vw;--s:18px;--dur:18.8s;--delay:-3.0s;--sway:-5vw">❅</span><span class="flake" style="--x:64vw;--s:22px;--dur:17.2s;--delay:-7.9s;--sway:4vw">❄&#xFE0E;</span><span class="flake" style="--x:69vw;--s:15px;--dur:21.6s;--delay:-14.4s;--sway:-3vw">❅</span><span class="flake" style="--x:74vw;--s:27px;--dur:15.8s;--delay:-5.7s;--sway:5vw">❆</span><span class="flake" style="--x:79vw;--s:16px;--dur:19.4s;--delay:-9.5s;--sway:-4vw">❅</span><span class="flake" style="--x:84vw;--s:21px;--dur:16.8s;--delay:-0.9s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:89vw;--s:14px;--dur:20.8s;--delay:-12.4s;--sway:-3vw">❅</span><span class="flake" style="--x:94vw;--s:23px;--dur:16.6s;--delay:-4.4s;--sway:4vw">❆</span><span class="flake" style="--x:7vw;--s:20px;--dur:18.4s;--delay:-7.3s;--sway:5vw">❆</span><span class="flake" style="--x:16vw;--s:13px;--dur:22.4s;--delay:-15.6s;--sway:-4vw">❅</span><span class="flake" style="--x:27vw;--s:19px;--dur:17.8s;--delay:-3.3s;--sway:3vw">❄&#xFE0E;</span><span class="flake" style="--x:37vw;--s:24px;--dur:16.2s;--delay:-11.3s;--sway:-5vw">❆</span><span class="flake" style="--x:47vw;--s:16px;--dur:20.0s;--delay:-6.8s;--sway:4vw">❅</span><span class="flake" style="--x:57vw;--s:14px;--dur:21.8s;--delay:-13.8s;--sway:-3vw">❅</span><span class="flake" style="--x:67vw;--s:21px;--dur:17.0s;--delay:-1.5s;--sway:5vw">❄&#xFE0E;</span><span class="flake" style="--x:77vw;--s:18px;--dur:19.2s;--delay:-8.4s;--sway:-4vw">❆</span><span class="flake" style="--x:87vw;--s:25px;--dur:16.3s;--delay:-5.3s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:96vw;--s:15px;--dur:20.4s;--delay:-10.8s;--sway:-3vw">❅</span><span class="flake" style="--x:12vw;--s:28px;--dur:15.2s;--delay:-6.1s;--sway:4vw">❆</span><span class="flake" style="--x:52vw;--s:23px;--dur:17.4s;--delay:-13.0s;--sway:-5vw">❄&#xFE0E;</span><span class="flake" style="--x:82vw;--s:17px;--dur:18.9s;--delay:-2.0s;--sway:3vw">❆</span></div>
 <button type="button" id="themeToggle" class="theme-toggle" aria-label="Activar tema oscuro" aria-pressed="false">🌙 Modo oscuro</button>
+<audio id="bgMusic" src="musica_navidad.mp3" loop preload="auto"></audio>
+<button type="button" id="musicToggle" class="music-toggle" aria-label="Reproducir música de fondo" aria-pressed="false">▶️ Música</button>
 
     <header class="hero">
+        <div class="christmas-lights" aria-hidden="true">
+            <span class="light-bulb" style="--bulb-color:#ef4444"></span>
+            <span class="light-bulb" style="--bulb-color:#fbbf24"></span>
+            <span class="light-bulb" style="--bulb-color:#22c55e"></span>
+            <span class="light-bulb" style="--bulb-color:#38bdf8"></span>
+            <span class="light-bulb" style="--bulb-color:#ef4444"></span>
+            <span class="light-bulb" style="--bulb-color:#fbbf24"></span>
+            <span class="light-bulb" style="--bulb-color:#22c55e"></span>
+            <span class="light-bulb" style="--bulb-color:#f8fafc"></span>
+            <span class="light-bulb" style="--bulb-color:#ef4444"></span>
+            <span class="light-bulb" style="--bulb-color:#fbbf24"></span>
+            <span class="light-bulb" style="--bulb-color:#22c55e"></span>
+            <span class="light-bulb" style="--bulb-color:#38bdf8"></span>
+        </div>
+        <div class="december-decoration" aria-hidden="true"><span>🎄</span><span>❄️</span><span>⭐</span><span>🔔</span><span>🎁</span><span>🎄</span></div>
         <div class="glass-card">
+            <span class="badge">🎄 Temporada de Diciembre • Posadas y Navidad ✨</span>
             <h1>Los Gavilanes</h1>
-            <div class="rating" aria-label="Calificación: 4.3 de 5, 80 reseñas">
-                <span aria-hidden="true">★★★★</span> 4.3 (80 reseñas)
+            <div class="rating">
+                ⭐⭐⭐⭐ 4.3 (80 reseñas)
             </div>
             <p class="description">
-                Pollo rostizado, comida para llevar y entrega a domicilio en Santa Ana Nextlalpan.
+                Rosticería &quot;Los Gavilanes&quot; — Sabor, tradición y calidez para tus posadas, cenas navideñas y reuniones de fin de año
             </p>
             <div class="hero-cta-actions">
-                <a href="#menu" class="cta-button"><span aria-hidden="true">🍗</span> Ver menú</a>
-                <a href="https://maps.app.goo.gl/VkP6N3KNesrVycSb7" target="_blank" rel="noopener noreferrer" class="cta-button cta-maps"><span aria-hidden="true">📍</span> Cómo llegar</a>
+                <a href="#menu" class="cta-button">🍗 Ver menú navideño</a>
+                <a href="https://maps.app.goo.gl/VkP6N3KNesrVycSb7" target="_blank" rel="noopener noreferrer" class="cta-button cta-maps">📍 Ver en Maps</a>
             </div>
         </div>
     </header>
 
+    <div class="december-ribbon">🎄 ¡Felices Fiestas en Los Gavilanes! Pollo rostizado y piernas de pavo doraditas para tus posadas, Nochebuena y cenas de diciembre ✨🔔</div>
     <aside class="road-notice" aria-labelledby="road-notice-title">
         <div class="road-notice-icon" aria-hidden="true">📢</div>
         <div>
@@ -795,7 +602,8 @@
                 <div class="info-icon">🛵</div>
                 <div class="info-text">
                     <h3>Nuestros Servicios</h3>
-                    <p>Entrega a domicilio y comida para llevar.</p>
+                    <p>Contamos con entrega a domicilio sin complicaciones y servicio de comida para llevar. ¡Rápido y
+                        caliente!</p>
                 </div>
             </div>
 
@@ -816,55 +624,67 @@
 
         <div class="map-wrapper">
             <div class="map-container">
-                <div class="map-skeleton" id="mapSkeleton" role="status" aria-label="Cargando el mapa">
-                    <span class="skeleton-block skeleton-map"></span>
-                    <span class="skeleton-block skeleton-map-line"></span>
-                    <span class="skeleton-block skeleton-map-line short"></span>
-                </div>
-                <p class="map-fallback" id="mapFallback" role="status" hidden>
-                    El mapa no está disponible.
-                    <a href="https://maps.app.goo.gl/VkP6N3KNesrVycSb7" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
-                </p>
                 <iframe
                     src="https://maps.google.com/maps?q=Rosticería+Los+Gavilanes,+Av.+Juárez,+Central,+Nextlalpan&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                    allowfullscreen="" loading="lazy"                     title="Mapa de Rosticería Los Gavilanes">
+                    allowfullscreen="" loading="lazy" title="Ubicación de Rosticería Los Gavilanes">
                 </iframe>
             </div>
-            <a class="map-link" href="https://maps.app.goo.gl/VkP6N3KNesrVycSb7" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
         </div>
     </main>
 
     <!-- Sección de productos -->
     <section class="products-section" id="menu">
         <div class="products-inner">
-            <h2 class="products-title">Nuestros productos</h2>
-            <p class="products-subtitle">Sabor tradicional para compartir.</p>
+            <h2 class="products-title">🎄 Nuestros Productos</h2>
+            <p class="products-subtitle">El sabor tradicional que reúne a la familia en posadas y fiestas de diciembre</p>
+
+            <div class="december-promo-banner">
+                <div class="december-promo-content">
+                    <span class="december-promo-tag">🎄 Especiales de Diciembre • Posadas y Fin de Año</span>
+                    <h3>✨ ¡Arma tu cena navideña y posadas sin complicarte!</h3>
+                    <p>Para tus posadas, Nochebuena, Navidad y reuniones de fin de año, consiente a los tuyos con nuestro pollo recién rostizado y nuestras tradicionales piernas de pavo.</p>
+                    <div class="december-promo-highlights">
+                        <span class="december-promo-pill">🍗 Pollo dorado al punto</span>
+                        <span class="december-promo-pill">🦃 Piernas de pavo para la cena</span>
+                        <span class="december-promo-pill">🛵 Envío rápido a domicilio</span>
+                    </div>
+                </div>
+                <a href="tel:+525589675290" class="december-promo-cta">☎️ Haz tu pedido navideño</a>
+            </div>
 
             <div class="products-grid">
-                <div class="product-card">
-                    <div class="product-emoji" aria-hidden="true">🍗</div>
+                <div class="product-card seasonal-star">
+                    <span class="seasonal-tag">🎄 Ideal para posadas</span>
+                    <div class="product-emoji">🍗</div>
                     <h3>Pollo Rostizado</h3>
                     <p>Entero, medio o por pieza. Jugoso y dorado al punto.</p>
                 </div>
-                <div class="product-card">
-                    <div class="product-emoji" aria-hidden="true">🦃</div>
+                <div class="product-card seasonal-star">
+                    <span class="seasonal-tag">⭐ Estrella de Navidad</span>
+                    <div class="product-emoji">🦃</div>
                     <h3>Piernas de Pavo</h3>
                     <p>Grandes, sabrosas y perfectas para compartir en familia.</p>
                 </div>
                 <div class="product-card">
-                    <div class="product-emoji" aria-hidden="true">🍖</div>
+                    <span class="seasonal-tag">🔔 Clásico para botanear</span>
+                    <div class="product-emoji">🍖</div>
                     <h3>Pescuesos</h3>
                     <p>Una delicia rostizada, ideal para botanear o acompañar.</p>
                 </div>
                 <div class="product-card">
-                    <div class="product-emoji" aria-hidden="true">🫓</div>
+                    <div class="product-emoji">🫓</div>
                     <h3>Tortillas</h3>
                     <p>Frescas y hechas al momento, el complemento perfecto.</p>
                 </div>
                 <div class="product-card">
-                    <div class="product-emoji" aria-hidden="true">🥤</div>
+                    <div class="product-emoji">🥤</div>
                     <h3>Refrescos</h3>
                     <p>Variedad de bebidas frías para acompañar tu compra.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-emoji">➕</div>
+                    <h3>Y mucho más</h3>
+                    <p>Pregunta por nuestras promociones y productos del día.</p>
                 </div>
             </div>
         </div>
@@ -872,9 +692,66 @@
 
     <footer>
         <div class="footer-logo">Rosticería Los Gavilanes</div>
-        &copy; 2026 Rosticería Los Gavilanes.
+        &copy; 2026 Todos los derechos reservados. ¡Felices Fiestas! 🎄✨
     </footer>
 
-</body>
+<script>
+(()=>{const b=document.getElementById('themeToggle');function setTheme(dark){if(dark)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;b.textContent=dark?'☀️ Modo claro':'🌙 Modo oscuro';b.setAttribute('aria-label',dark?'Activar tema claro':'Activar tema oscuro');b.setAttribute('aria-pressed',String(dark))}setTheme(document.documentElement.dataset.theme==='dark');b.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);try{localStorage.setItem('gavilanes-theme',dark?'dark':'light')}catch(e){}})})();
+(()=>{
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicToggle');
+    if (!audio || !btn) return;
+    audio.volume = 0.5;
+    let userPaused = false;
+
+    function updateUI(playing) {
+        btn.classList.toggle('is-playing', playing);
+        btn.textContent = playing ? '⏸️ Pausar música' : '▶️ Música';
+        btn.setAttribute('aria-label', playing ? 'Pausar música de fondo' : 'Reproducir música de fondo');
+        btn.setAttribute('aria-pressed', String(playing));
+    }
+
+    audio.addEventListener('play', () => updateUI(true));
+    audio.addEventListener('pause', () => updateUI(false));
+
+    function tryAutoplay() {
+        if (userPaused || !audio.paused) return;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+            p.then(() => {
+                removeUnlockListeners();
+            }).catch(() => {
+                updateUI(false);
+            });
+        }
+    }
+
+    function onFirstInteraction(e) {
+        if (userPaused || e.target === btn || btn.contains(e.target)) return;
+        tryAutoplay();
+    }
+
+    function removeUnlockListeners() {
+        document.removeEventListener('pointerdown', onFirstInteraction);
+        document.removeEventListener('keydown', onFirstInteraction);
+    }
+
+    document.addEventListener('pointerdown', onFirstInteraction);
+    document.addEventListener('keydown', onFirstInteraction);
+
+    btn.addEventListener('click', () => {
+        removeUnlockListeners();
+        if (audio.paused) {
+            userPaused = false;
+            audio.play().catch(() => updateUI(false));
+        } else {
+            userPaused = true;
+            audio.pause();
+        }
+    });
+
+    tryAutoplay();
+})();
+</script></body>
 
 </html>
