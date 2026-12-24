@@ -9,6 +9,7 @@
         content="Rosticería Los Gavilanes — tu local de confianza para pollo rostizado, piernas de pavo, pescuesos, tortillas y refrescos en Nextlalpan.">
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="christmas-tree.css">
     <style>
         :root {
             --primary: #e11d48;
@@ -574,6 +575,7 @@
             </p>
             <div class="hero-cta-actions">
                 <a href="#menu" class="cta-button">🍗 Ver menú navideño</a>
+                <a href="#arbol-navidad" class="cta-button cta-tree">🎄 Nuestro Árbol</a>
                 <a href="https://maps.app.goo.gl/VkP6N3KNesrVycSb7" target="_blank" rel="noopener noreferrer" class="cta-button cta-maps">📍 Ver en Maps</a>
             </div>
         </div>
@@ -589,6 +591,552 @@
             <p><strong>¡Seguimos abiertos y dando servicio!</strong> Si no puedes llegar a nuestra rosticería, llámanos y nosotros vamos hasta ti.</p>
         </div>
     </aside>
+
+    <!-- Sección interactiva: Árbol de Navidad de Los Gavilanes -->
+    <section class="christmas-tree-section" id="arbol-navidad" aria-labelledby="tree-section-title">
+        <div class="tree-showcase-card">
+            <div class="tree-stage" id="treeStage">
+                <div class="tree-aurora" aria-hidden="true"></div>
+                <div class="tree-bokeh" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <canvas class="tree-sparkle-canvas" id="treeSparkleCanvas" aria-hidden="true"></canvas>
+
+                <div class="tree-stage-hint">
+                    <span class="tree-hint-pill">✨ Toca la estrella, los regalos o el árbol</span>
+                    <button type="button" id="treeChimeToggle" class="tree-sound-chip" aria-pressed="true" aria-label="Desactivar sonidos navideños del árbol">🔔 Sonido: Sí</button>
+                </div>
+
+                <svg id="gavilanesTreeSvg" class="gavilanes-tree-svg" viewBox="0 0 560 660" role="img" aria-labelledby="treeSvgTitle treeSvgDesc">
+                    <title id="treeSvgTitle">Árbol de Navidad interactivo de Rosticería Los Gavilanes</title>
+                    <desc id="treeSvgDesc">Árbol de pino navideño iluminado con estrella dorada, guirnaldas, series de luces, esferas interactivas y tres regalos sorpresa en la base.</desc>
+                    <defs>
+                        <radialGradient id="treeGlowBg" cx="50%" cy="48%" r="50%">
+                            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.34" />
+                            <stop offset="42%" stop-color="#f59e0b" stop-opacity="0.16" />
+                            <stop offset="72%" stop-color="#10b981" stop-opacity="0.1" />
+                            <stop offset="100%" stop-color="#040d17" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="moonGrad" cx="35%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fffef0" />
+                            <stop offset="65%" stop-color="#fef08a" />
+                            <stop offset="100%" stop-color="#f59e0b" />
+                        </radialGradient>
+                        <linearGradient id="snowHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f8fafc" />
+                            <stop offset="55%" stop-color="#dbeafe" />
+                            <stop offset="100%" stop-color="#94a3b8" />
+                        </linearGradient>
+                        <radialGradient id="skirtGrad" cx="50%" cy="35%" r="62%">
+                            <stop offset="0%" stop-color="#ef4444" />
+                            <stop offset="55%" stop-color="#991b1b" />
+                            <stop offset="100%" stop-color="#450a0a" />
+                        </radialGradient>
+                        <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2c1408" />
+                            <stop offset="35%" stop-color="#6b381b" />
+                            <stop offset="65%" stop-color="#4f2711" />
+                            <stop offset="100%" stop-color="#230e05" />
+                        </linearGradient>
+                        <linearGradient id="pineDeep" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#15803d" />
+                            <stop offset="48%" stop-color="#0f5c30" />
+                            <stop offset="100%" stop-color="#052e18" />
+                        </linearGradient>
+                        <linearGradient id="pineLush" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#22a452" />
+                            <stop offset="52%" stop-color="#146c38" />
+                            <stop offset="100%" stop-color="#073b1f" />
+                        </linearGradient>
+                        <linearGradient id="pineHighlight" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#4ade80" stop-opacity="0.42" />
+                            <stop offset="60%" stop-color="#16a34a" stop-opacity="0.14" />
+                            <stop offset="100%" stop-color="#052e18" stop-opacity="0" />
+                        </linearGradient>
+                        <linearGradient id="snowTipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                            <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.55" />
+                        </linearGradient>
+                        <linearGradient id="garlandGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#b45309" />
+                            <stop offset="28%" stop-color="#fef08a" />
+                            <stop offset="52%" stop-color="#f59e0b" />
+                            <stop offset="76%" stop-color="#fef9c3" />
+                            <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+                        <radialGradient id="starAuraGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
+                            <stop offset="35%" stop-color="#fbbf24" stop-opacity="0.55" />
+                            <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.16" />
+                            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                        </radialGradient>
+                        <linearGradient id="starFacetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fffef2" />
+                            <stop offset="45%" stop-color="#fde047" />
+                            <stop offset="100%" stop-color="#d97706" />
+                        </linearGradient>
+                        <linearGradient id="starFacetDark" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fbbf24" />
+                            <stop offset="100%" stop-color="#92400e" />
+                        </linearGradient>
+                        <radialGradient id="baubleRed" cx="34%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#fecaca" />
+                            <stop offset="24%" stop-color="#ef4444" />
+                            <stop offset="75%" stop-color="#991b1b" />
+                            <stop offset="100%" stop-color="#450a0a" />
+                        </radialGradient>
+                        <radialGradient id="baubleGold" cx="34%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#fffbeb" />
+                            <stop offset="26%" stop-color="#facc15" />
+                            <stop offset="75%" stop-color="#b45309" />
+                            <stop offset="100%" stop-color="#713f12" />
+                        </radialGradient>
+                        <radialGradient id="baubleSapphire" cx="34%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#e0f2fe" />
+                            <stop offset="26%" stop-color="#38bdf8" />
+                            <stop offset="75%" stop-color="#1d4ed8" />
+                            <stop offset="100%" stop-color="#172554" />
+                        </radialGradient>
+                        <radialGradient id="baublePearl" cx="34%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="42%" stop-color="#fef3c7" />
+                            <stop offset="82%" stop-color="#cbd5e1" />
+                            <stop offset="100%" stop-color="#64748b" />
+                        </radialGradient>
+                        <radialGradient id="baubleEmerald" cx="34%" cy="28%" r="70%">
+                            <stop offset="0%" stop-color="#d1fae5" />
+                            <stop offset="28%" stop-color="#10b981" />
+                            <stop offset="78%" stop-color="#065f46" />
+                            <stop offset="100%" stop-color="#022c22" />
+                        </radialGradient>
+                        <linearGradient id="giftRedBox" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444" />
+                            <stop offset="100%" stop-color="#991b1b" />
+                        </linearGradient>
+                        <linearGradient id="giftGoldBox" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fde68a" />
+                            <stop offset="55%" stop-color="#f59e0b" />
+                            <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+                        <linearGradient id="giftGreenBox" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#22c55e" />
+                            <stop offset="100%" stop-color="#14532d" />
+                        </linearGradient>
+                        <linearGradient id="ribbonGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fef9c3" />
+                            <stop offset="50%" stop-color="#fbbf24" />
+                            <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+                        <linearGradient id="ribbonCrimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fca5a5" />
+                            <stop offset="45%" stop-color="#dc2626" />
+                            <stop offset="100%" stop-color="#7f1d1d" />
+                        </linearGradient>
+                        <radialGradient id="giftOpenGlow" cx="50%" cy="85%" r="60%">
+                            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
+                            <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.45" />
+                            <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+                        </radialGradient>
+                        <mask id="crescentMask">
+                            <rect x="440" y="42" width="80" height="80" fill="white" />
+                            <circle cx="496" cy="70" r="21" fill="black" />
+                        </mask>
+                    </defs>
+
+                    <!-- Cielo nocturno: luna creciente y estrellas -->
+                    <g aria-hidden="true">
+                        <circle cx="484" cy="78" r="23" fill="url(#moonGrad)" mask="url(#crescentMask)" opacity="0.9" />
+                        <circle class="sky-star" cx="62" cy="72" r="2.2" fill="#fef9c3" />
+                        <circle class="sky-star" cx="118" cy="112" r="1.7" fill="#e0f2fe" />
+                        <circle class="sky-star" cx="164" cy="64" r="2.5" fill="#fde68a" />
+                        <circle class="sky-star" cx="212" cy="94" r="1.5" fill="#ffffff" />
+                        <circle class="sky-star" cx="352" cy="84" r="2.1" fill="#fef08a" />
+                        <circle class="sky-star" cx="408" cy="58" r="2.4" fill="#e0f2fe" />
+                        <circle class="sky-star" cx="436" cy="134" r="1.8" fill="#fef9c3" />
+                        <circle class="sky-star" cx="84" cy="182" r="1.9" fill="#fde68a" />
+                        <circle class="sky-star" cx="494" cy="176" r="2" fill="#ffffff" />
+                        <circle class="sky-star" cx="44" cy="288" r="1.6" fill="#e0f2fe" />
+                        <circle class="sky-star" cx="516" cy="272" r="1.8" fill="#fef08a" />
+                        <!-- Destellos en cruz -->
+                        <path class="sky-star" d="M132 54 L134 62 L142 64 L134 66 L132 74 L130 66 L122 64 L130 62 Z" fill="#fef9c3" />
+                        <path class="sky-star" d="M418 106 L419.5 112 L425.5 113.5 L419.5 115 L418 121 L416.5 115 L410.5 113.5 L416.5 112 Z" fill="#fde68a" />
+                    </g>
+
+                    <!-- Resplandor detrás del árbol -->
+                    <ellipse class="tree-back-glow" cx="280" cy="340" rx="235" ry="255" fill="url(#treeGlowBg)" />
+
+                    <!-- Colina nevada y pie de árbol -->
+                    <g aria-hidden="true">
+                        <ellipse cx="280" cy="624" rx="268" ry="48" fill="url(#snowHillGrad)" opacity="0.96" />
+                        <ellipse cx="165" cy="634" rx="145" ry="28" fill="#ffffff" opacity="0.55" />
+                        <ellipse cx="395" cy="636" rx="140" ry="26" fill="#e0f2fe" opacity="0.65" />
+                        <!-- Falda de terciopelo rojo con ribete dorado -->
+                        <ellipse cx="280" cy="592" rx="152" ry="27" fill="url(#skirtGrad)" stroke="#fbbf24" stroke-width="3" />
+                        <ellipse cx="280" cy="591" rx="138" ry="21" fill="none" stroke="#fef08a" stroke-width="1.3" stroke-dasharray="6 6" opacity="0.82" />
+                        <!-- Sombra suave bajo el árbol -->
+                        <ellipse cx="280" cy="586" rx="95" ry="15" fill="#0f172a" opacity="0.34" />
+                    </g>
+
+                    <!-- Tronco de cedro -->
+                    <g aria-hidden="true">
+                        <path d="M 255 516 L 305 516 L 314 588 Q 280 598 246 588 Z" fill="url(#trunkGrad)" />
+                        <path d="M 268 522 L 264 586 M 284 522 L 285 588 M 297 526 L 301 584" stroke="#9a5b32" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
+                        <path d="M 255 516 L 305 516 L 307 540 Q 280 550 253 540 Z" fill="#051a0f" opacity="0.55" />
+                    </g>
+
+                    <!-- 6 niveles esculpidos de ramas de pino con nieve y profundidad -->
+                    <g id="treeCanopy" aria-hidden="true">
+                        <!-- Nivel 6 (Base) -->
+                        <path d="M 280 398 C 226 426, 146 468, 64 510 Q 96 530, 126 518 Q 154 540, 192 524 Q 234 546, 280 532 Q 326 546, 368 524 Q 406 540, 434 518 Q 464 530, 496 510 C 414 468, 334 426, 280 398 Z" fill="url(#pineDeep)" />
+                        <path d="M 280 404 C 234 434, 174 472, 118 506 Q 168 524, 218 514 Q 250 532, 280 520 Q 310 532, 342 514 Q 392 524, 442 506 C 386 472, 326 434, 280 404 Z" fill="url(#pineHighlight)" />
+                        <path d="M 70 509 Q 96 526, 124 516 M 156 528 Q 174 536, 192 523 M 368 523 Q 388 536, 408 526 M 436 516 Q 464 526, 490 509" fill="none" stroke="url(#snowTipGrad)" stroke-width="5" stroke-linecap="round" />
+
+                        <!-- Sombra + Nivel 5 -->
+                        <path d="M 280 338 C 232 366, 164 408, 94 450 Q 124 470, 152 458 Q 182 480, 218 464 Q 250 484, 280 472 Q 310 484, 342 464 Q 378 480, 408 458 Q 436 470, 466 450 C 396 408, 328 366, 280 338 Z" fill="#031a0f" opacity="0.45" />
+                        <path d="M 280 328 C 232 356, 164 398, 94 440 Q 124 460, 152 448 Q 182 470, 218 454 Q 250 474, 280 462 Q 310 474, 342 454 Q 378 470, 408 448 Q 436 460, 466 440 C 396 398, 328 356, 280 328 Z" fill="url(#pineLush)" />
+                        <path d="M 280 334 C 240 362, 186 398, 140 434 Q 186 454, 232 444 Q 258 460, 280 450 Q 302 460, 328 444 Q 374 454, 420 434 C 374 398, 320 362, 280 334 Z" fill="url(#pineHighlight)" />
+                        <path d="M 100 440 Q 126 456, 150 446 M 248 464 Q 280 472, 312 464 M 410 446 Q 434 456, 460 440" fill="none" stroke="url(#snowTipGrad)" stroke-width="4.5" stroke-linecap="round" />
+
+                        <!-- Sombra + Nivel 4 -->
+                        <path d="M 280 274 C 238 302, 180 344, 124 384 Q 152 402, 178 390 Q 206 410, 238 396 Q 260 414, 280 404 Q 300 414, 322 396 Q 354 410, 382 390 Q 408 402, 436 384 C 380 344, 322 302, 280 274 Z" fill="#031a0f" opacity="0.44" />
+                        <path d="M 280 264 C 238 292, 180 334, 124 374 Q 152 392, 178 380 Q 206 400, 238 386 Q 260 404, 280 394 Q 300 404, 322 386 Q 354 400, 382 380 Q 408 392, 436 374 C 380 334, 322 292, 280 264 Z" fill="url(#pineDeep)" />
+                        <path d="M 280 270 C 244 298, 198 334, 162 368 Q 202 386, 240 378 Q 262 392, 280 384 Q 298 392, 320 378 Q 358 386, 398 368 C 362 334, 316 298, 280 270 Z" fill="url(#pineHighlight)" />
+                        <path d="M 130 374 Q 154 388, 176 378 M 384 378 Q 406 388, 430 374" fill="none" stroke="url(#snowTipGrad)" stroke-width="4.2" stroke-linecap="round" />
+
+                        <!-- Sombra + Nivel 3 -->
+                        <path d="M 280 215 C 246 241, 198 281, 156 317 Q 182 335, 206 323 Q 234 343, 280 331 Q 326 343, 354 323 Q 378 335, 404 317 C 362 281, 314 241, 280 215 Z" fill="#031a0f" opacity="0.42" />
+                        <path d="M 280 206 C 246 232, 198 272, 156 308 Q 182 326, 206 314 Q 234 334, 280 322 Q 326 334, 354 314 Q 378 326, 404 308 C 362 272, 314 232, 280 206 Z" fill="url(#pineLush)" />
+                        <path d="M 280 212 C 252 238, 216 272, 188 302 Q 224 318, 280 310 Q 336 318, 372 302 C 344 272, 308 238, 280 212 Z" fill="url(#pineHighlight)" />
+                        <path d="M 162 308 Q 184 322, 204 312 M 356 312 Q 376 322, 398 308" fill="none" stroke="url(#snowTipGrad)" stroke-width="4" stroke-linecap="round" />
+
+                        <!-- Sombra + Nivel 2 -->
+                        <path d="M 280 163 C 252 187, 218 223, 190 255 Q 214 271, 238 261 Q 260 277, 280 267 Q 300 277, 322 261 Q 346 271, 370 255 C 342 223, 308 187, 280 163 Z" fill="#031a0f" opacity="0.4" />
+                        <path d="M 280 154 C 252 178, 218 214, 190 246 Q 214 262, 238 252 Q 260 268, 280 258 Q 300 268, 322 252 Q 346 262, 370 246 C 342 214, 308 178, 280 154 Z" fill="url(#pineDeep)" />
+                        <path d="M 280 160 C 258 184, 232 214, 212 242 Q 246 256, 280 248 Q 314 256, 348 242 C 328 214, 302 184, 280 160 Z" fill="url(#pineHighlight)" />
+                        <path d="M 196 246 Q 216 258, 236 250 M 324 250 Q 344 258, 364 246" fill="none" stroke="url(#snowTipGrad)" stroke-width="3.6" stroke-linecap="round" />
+
+                        <!-- Sombra + Nivel 1 (Cima) -->
+                        <path d="M 280 112 C 262 136, 240 166, 224 194 Q 244 208, 262 200 Q 280 214, 298 200 Q 316 208, 336 194 C 320 166, 298 136, 280 112 Z" fill="#031a0f" opacity="0.38" />
+                        <path d="M 280 104 C 262 128, 240 158, 224 186 Q 244 200, 262 192 Q 280 206, 298 192 Q 316 200, 336 186 C 320 158, 298 128, 280 104 Z" fill="url(#pineLush)" />
+                        <path d="M 280 110 C 268 132, 252 158, 240 182 Q 260 194, 280 188 Q 300 194, 320 182 C 308 158, 292 132, 280 110 Z" fill="url(#pineHighlight)" />
+                        <path d="M 230 186 Q 246 196, 260 190 M 300 190 Q 314 196, 330 186" fill="none" stroke="url(#snowTipGrad)" stroke-width="3.2" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Guirnaldas doradas brillantes -->
+                    <g aria-hidden="true">
+                        <path d="M 234 180 Q 280 208 326 182" fill="none" stroke="url(#garlandGold)" stroke-width="4.2" stroke-linecap="round" opacity="0.92" />
+                        <path class="tree-garland-shimmer" d="M 234 180 Q 280 208 326 182" fill="none" stroke="#fffbeb" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 12" />
+
+                        <path d="M 198 242 Q 282 282 362 244" fill="none" stroke="url(#garlandGold)" stroke-width="4.6" stroke-linecap="round" opacity="0.92" />
+                        <path class="tree-garland-shimmer" d="M 198 242 Q 282 282 362 244" fill="none" stroke="#fffbeb" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 12" />
+
+                        <path d="M 164 306 Q 282 356 396 308" fill="none" stroke="url(#garlandGold)" stroke-width="5" stroke-linecap="round" opacity="0.92" />
+                        <path class="tree-garland-shimmer" d="M 164 306 Q 282 356 396 308" fill="none" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 12" />
+
+                        <path d="M 132 374 Q 282 432 428 376" fill="none" stroke="url(#garlandGold)" stroke-width="5.2" stroke-linecap="round" opacity="0.92" />
+                        <path class="tree-garland-shimmer" d="M 132 374 Q 282 432 428 376" fill="none" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 12" />
+
+                        <path d="M 102 444 Q 282 512 458 446" fill="none" stroke="url(#garlandGold)" stroke-width="5.6" stroke-linecap="round" opacity="0.92" />
+                        <path class="tree-garland-shimmer" d="M 102 444 Q 282 512 458 446" fill="none" stroke="#fffbeb" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 14" />
+                    </g>
+
+                    <!-- Zona clicable en ramas para colgar adornos propios -->
+                    <path id="treeDropZone" class="tree-drop-zone" d="M 280 112 L 336 186 L 370 246 L 404 308 L 436 374 L 466 440 L 492 512 Q 280 544 68 512 L 94 440 L 124 374 L 156 308 L 190 246 L 224 186 Z" />
+
+                    <!-- Serie de 38 luces LED (poblada dinámicamente por christmas-tree.js) -->
+                    <g id="treeLightsLayer"></g>
+
+                    <!-- Adornos clásicos artesanales pre-colgados (interactivos) -->
+                    <g id="treeBaseOrnaments">
+                        <!-- Nivel 1 -->
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="✨ Estrella de Nochebuena" data-ornament-msg="Que la calidez de estas fiestas ilumine tu mesa y la de toda tu familia." transform="translate(262, 162)">
+                            <rect x="-3" y="-12" width="6" height="5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="10" fill="url(#baubleRed)" />
+                            <path d="M -5 -3 A 6 6 0 0 1 1 -6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🔔 Campana de Posada" data-ornament-msg="En Nextlalpan las posadas saben mejor con pollo recién rostizado." transform="translate(302, 168)">
+                            <rect x="-3" y="-11" width="6" height="4.5" rx="1.5" fill="#fef08a" />
+                            <circle cx="0" cy="0" r="9" fill="url(#baubleGold)" />
+                            <path d="M -4 -3 A 5 5 0 0 1 1 -5.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.78" />
+                        </g>
+
+                        <!-- Nivel 2 -->
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="💎 Esfera Invernal" data-ornament-msg="Brindemos por un fin de año lleno de salud, unión y buenos momentos." transform="translate(230, 224)">
+                            <rect x="-3.5" y="-14" width="7" height="5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="11.5" fill="url(#baubleSapphire)" />
+                            <path d="M -5.5 -3.5 A 7 7 0 0 1 1.5 -7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🍗 Medallón Secreto Los Gavilanes" data-ornament-msg="¡Encontraste el adorno secreto del sabor! Pollo doradito y piernas de pavo listas para tu cena." transform="translate(284, 232)">
+                            <rect x="-4" y="-17" width="8" height="5.5" rx="1.5" fill="#fef08a" />
+                            <circle cx="0" cy="0" r="14.5" fill="url(#baubleGold)" stroke="#fef9c3" stroke-width="1.6" />
+                            <text x="0" y="5" text-anchor="middle" font-size="15">🍗</text>
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❤️ Esfera Rubí" data-ornament-msg="Gracias por elegirnos todo el año en Santa Ana Nextlalpan." transform="translate(332, 226)">
+                            <rect x="-3.5" y="-13" width="7" height="5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="11" fill="url(#baubleRed)" />
+                            <path d="M -5 -3.5 A 6.5 6.5 0 0 1 1.5 -6.5" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" opacity="0.72" />
+                        </g>
+
+                        <!-- Nivel 3 -->
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🤍 Esfera Perla Nevada" data-ornament-msg="Tortillas calientitas recién hechas para acompañar cada bocado navideño." transform="translate(198, 294)">
+                            <rect x="-3.5" y="-14" width="7" height="5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="12" fill="url(#baublePearl)" />
+                            <path d="M -6 -3.5 A 7 7 0 0 1 1.5 -7.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.88" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🎄 Esfera de Tradición" data-ornament-msg="¡Aunque haya obras en Av. Juárez, seguimos abiertos y llevamos tu pedido hasta tu puerta!" transform="translate(260, 298)">
+                            <rect x="-4" y="-15" width="8" height="5.5" rx="1.5" fill="#fef08a" />
+                            <circle cx="0" cy="0" r="13" fill="url(#baubleRed)" />
+                            <path d="M -6.5 -4 A 8 8 0 0 1 2 -8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="💚 Esfera Esmeralda" data-ornament-msg="¡Pide tus piernas de pavo con tiempo para Nochebuena y Año Nuevo!" transform="translate(324, 294)">
+                            <rect x="-3.5" y="-14" width="7" height="5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="12" fill="url(#baubleEmerald)" />
+                            <path d="M -5.5 -4 A 7 7 0 0 1 1.5 -7.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="✨ Esfera Dorada" data-ornament-msg="Que nunca falten las risas, el cariño y un buen plato compartido." transform="translate(368, 290)">
+                            <rect x="-3.5" y="-13" width="7" height="5" rx="1.5" fill="#fef08a" />
+                            <circle cx="0" cy="0" r="11" fill="url(#baubleGold)" />
+                            <path d="M -5 -3 A 6.5 6.5 0 0 1 1.5 -6.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.78" />
+                        </g>
+
+                        <!-- Nivel 4 -->
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🔔 Campana de Fin de Año" data-ornament-msg="¡Felices fiestas! Que el nuevo año llegue lleno de bendiciones." transform="translate(166, 362)">
+                            <rect x="-4" y="-15" width="8" height="5.5" rx="1.5" fill="#fef08a" />
+                            <circle cx="0" cy="0" r="13" fill="url(#baubleGold)" />
+                            <path d="M -6 -4 A 8 8 0 0 1 2 -8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.78" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❄️ Esfera Azul Nochebuena" data-ornament-msg="Rápido, calientito y con el sazón casero que ya conoces." transform="translate(238, 368)">
+                            <rect x="-4" y="-15" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="13" fill="url(#baubleSapphire)" />
+                            <path d="M -6 -4 A 8 8 0 0 1 2 -8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❤️ Esfera Festiva" data-ornament-msg="¡Los pescuesos rostizados son el antojo favorito para botanear en posadas!" transform="translate(316, 370)">
+                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="13.5" fill="url(#baubleRed)" />
+                            <path d="M -6.5 -4 A 8 8 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🤍 Esfera de Nieve" data-ornament-msg="Toca cualquier rama del árbol para colgar tus propios adornos." transform="translate(392, 360)">
+                            <rect x="-4" y="-15" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="12.5" fill="url(#baublePearl)" />
+                            <path d="M -6 -4 A 7.5 7.5 0 0 1 2 -7.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.88" />
+                        </g>
+
+                        <!-- Nivel 5 y 6 -->
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❤️ Esfera Mayor" data-ornament-msg="Todo el equipo de Rosticería Los Gavilanes te desea una Feliz Navidad." transform="translate(136, 434)">
+                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="14" fill="url(#baubleRed)" />
+                            <path d="M -6.5 -4 A 8.5 8.5 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="💚 Esfera del Pino" data-ornament-msg="Haz clic en los 3 regalos al pie del árbol para abrir tus sorpresas." transform="translate(216, 444)">
+                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fef08a" />
+                            <circle cx="0" cy="0" r="13.5" fill="url(#baubleEmerald)" />
+                            <path d="M -6.5 -4 A 8 8 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="✨ Esfera Real Dorada" data-ornament-msg="Prueba el botón Show de Luces para ver el árbol cobrar vida." transform="translate(348, 446)">
+                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fef08a" />
+                            <circle cx="0" cy="0" r="14" fill="url(#baubleGold)" />
+                            <path d="M -6.5 -4 A 8.5 8.5 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="💎 Esfera Zafiro" data-ornament-msg="¿Ya activaste la música navideña? Las luces en modo Al Ritmo bailan con ella." transform="translate(422, 434)">
+                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="13.5" fill="url(#baubleSapphire)" />
+                            <path d="M -6.5 -4 A 8 8 0 0 1 2 -8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🦃 Esfera de la Cena" data-ornament-msg="Nuestras piernas de pavo son la estrella de la cena navideña." transform="translate(174, 502)">
+                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fef08a" />
+                            <circle cx="0" cy="0" r="14" fill="url(#baubleGold)" />
+                            <path d="M -6.5 -4 A 8.5 8.5 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+                        </g>
+                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❤️ Esfera Nochebuena" data-ornament-msg="¡Servicio a domicilio rápido y calientito en Santa Ana Nextlalpan!" transform="translate(388, 502)">
+                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
+                            <circle cx="0" cy="0" r="14" fill="url(#baubleRed)" />
+                            <path d="M -6.5 -4 A 8.5 8.5 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
+                        </g>
+                    </g>
+
+                    <!-- Capa dinámica de adornos colgados por el visitante -->
+                    <g id="treeUserOrnaments"></g>
+
+                    <!-- Estrella radiante de la punta (interactiva) -->
+                    <g id="treeStar" class="tree-star-group" tabindex="0" role="button" aria-label="Tocar la estrella dorada del árbol para pedir un deseo navideño" transform="translate(280, 86)">
+                        <circle class="star-focus-ring" cx="0" cy="0" r="44" fill="none" stroke="#facc15" stroke-width="3" stroke-dasharray="6 4" />
+                        <circle class="tree-star-rays" cx="0" cy="0" r="54" fill="url(#starAuraGrad)" />
+                        <g class="tree-star-rays" opacity="0.65">
+                            <line x1="0" y1="-54" x2="0" y2="54" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round" />
+                            <line x1="-54" y1="0" x2="54" y2="0" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round" />
+                            <line x1="-36" y1="-36" x2="36" y2="36" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round" />
+                            <line x1="36" y1="-36" x2="-36" y2="36" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round" />
+                        </g>
+                        <g class="tree-star-body">
+                            <!-- Estrella principal de 5 puntas con bisel 3D -->
+                            <polygon points="0,-34 9,-11 33,-10 14,5 21,29 0,15 -21,29 -14,5 -33,-10 -9,-11" fill="url(#starFacetLight)" stroke="#fffbeb" stroke-width="1.4" stroke-linejoin="round" />
+                            <polygon points="0,-34 9,-11 0,0" fill="#fffef2" opacity="0.9" />
+                            <polygon points="0,0 33,-10 14,5" fill="url(#starFacetDark)" opacity="0.55" />
+                            <polygon points="0,0 21,29 0,15" fill="url(#starFacetDark)" opacity="0.62" />
+                            <polygon points="0,0 -21,29 -14,5" fill="#fffbeb" opacity="0.35" />
+                            <circle cx="0" cy="0" r="5.5" fill="#fffef2" />
+                        </g>
+                        <circle cx="0" cy="0" r="44" fill="transparent" />
+                    </g>
+
+                    <!-- 3 Regalos navideños abribles al pie del árbol -->
+                    <g id="treeGiftsLayer">
+                        <!-- Regalo 1 (Izquierda: Rojo con lazo dorado) -->
+                        <g id="gift1" class="tree-gift" tabindex="0" role="button" data-gift-id="1" aria-label="Abrir regalo navideño rojo" transform="translate(106, 548)">
+                            <ellipse cx="37" cy="60" rx="40" ry="8" fill="#0f172a" opacity="0.35" />
+                            <ellipse class="gift-inner-glow" cx="37" cy="4" rx="34" ry="24" fill="url(#giftOpenGlow)" />
+                            <!-- Caja base -->
+                            <rect x="4" y="14" width="66" height="44" rx="6" fill="url(#giftRedBox)" stroke="#7f1d1d" stroke-width="1.2" />
+                            <rect x="31" y="14" width="12" height="44" fill="url(#ribbonGoldGrad)" />
+                            <!-- Tapa animada -->
+                            <g class="gift-lid">
+                                <rect x="0" y="4" width="74" height="14" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+                                <rect x="31" y="4" width="12" height="14" fill="url(#ribbonGoldGrad)" />
+                                <path d="M 37 4 C 24 -12, 10 -4, 24 4 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1" />
+                                <path d="M 37 4 C 50 -12, 64 -4, 50 4 Z" fill="#fde047" stroke="#b45309" stroke-width="1" />
+                                <circle cx="37" cy="4" r="4.2" fill="#fef08a" stroke="#b45309" stroke-width="1" />
+                            </g>
+                        </g>
+
+                        <!-- Regalo 2 (Centro: Dorado con lazo rojo) -->
+                        <g id="gift2" class="tree-gift" tabindex="0" role="button" data-gift-id="2" aria-label="Abrir regalo navideño dorado" transform="translate(248, 572)">
+                            <ellipse cx="32" cy="50" rx="35" ry="7" fill="#0f172a" opacity="0.35" />
+                            <ellipse class="gift-inner-glow" cx="32" cy="2" rx="30" ry="22" fill="url(#giftOpenGlow)" />
+                            <rect x="3" y="12" width="58" height="36" rx="5" fill="url(#giftGoldBox)" stroke="#92400e" stroke-width="1.2" />
+                            <rect x="26.5" y="12" width="11" height="36" fill="url(#ribbonCrimsonGrad)" />
+                            <g class="gift-lid">
+                                <rect x="0" y="3" width="64" height="12" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
+                                <rect x="26.5" y="3" width="11" height="12" fill="url(#ribbonCrimsonGrad)" />
+                                <path d="M 32 3 C 20 -11, 8 -3, 21 3 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1" />
+                                <path d="M 32 3 C 44 -11, 56 -3, 43 3 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1" />
+                                <circle cx="32" cy="3" r="3.8" fill="#fca5a5" stroke="#7f1d1d" stroke-width="1" />
+                            </g>
+                        </g>
+
+                        <!-- Regalo 3 (Derecha: Verde esmeralda con lazo rojo y dorado) -->
+                        <g id="gift3" class="tree-gift" tabindex="0" role="button" data-gift-id="3" aria-label="Abrir regalo navideño verde" transform="translate(376, 546)">
+                            <ellipse cx="38" cy="62" rx="42" ry="8.5" fill="#0f172a" opacity="0.35" />
+                            <ellipse class="gift-inner-glow" cx="38" cy="4" rx="36" ry="26" fill="url(#giftOpenGlow)" />
+                            <rect x="4" y="15" width="68" height="45" rx="6" fill="url(#giftGreenBox)" stroke="#052e16" stroke-width="1.2" />
+                            <rect x="32" y="15" width="12" height="45" fill="url(#ribbonCrimsonGrad)" />
+                            <rect x="35" y="15" width="6" height="45" fill="url(#ribbonGoldGrad)" opacity="0.65" />
+                            <g class="gift-lid">
+                                <rect x="0" y="4" width="76" height="14" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.2" />
+                                <rect x="32" y="4" width="12" height="14" fill="url(#ribbonCrimsonGrad)" />
+                                <path d="M 38 4 C 24 -12, 10 -4, 24 4 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1" />
+                                <path d="M 38 4 C 52 -12, 66 -4, 52 4 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1" />
+                                <circle cx="38" cy="4" r="4.2" fill="#fbbf24" stroke="#7f1d1d" stroke-width="1" />
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- Tarjeta flotante de mensajes, deseos y sorpresas -->
+                <div class="tree-toast" id="treeToast" role="status" aria-live="polite">
+                    <div class="tree-toast-body">
+                        <span class="tree-toast-icon" id="treeToastIcon" aria-hidden="true">🎄</span>
+                        <div>
+                            <div class="tree-toast-title" id="treeToastTitle">¡Bienvenido al Árbol de Los Gavilanes!</div>
+                            <div class="tree-toast-text" id="treeToastText">Toca la estrella, abre los regalos o cuelga tus propios adornos.</div>
+                        </div>
+                    </div>
+                    <div class="tree-toast-actions">
+                        <a href="tel:+525589675290" class="tree-toast-cta" id="treeToastLink">☎️ Llamar</a>
+                        <button type="button" class="tree-toast-cta" id="treeToastAction">🎵 Encender Posada</button>
+                        <button type="button" class="tree-toast-close" id="treeToastClose" aria-label="Cerrar mensaje">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel interactivo de control y decoración -->
+            <div class="tree-panel">
+                <div class="tree-panel-header">
+                    <span class="tree-kicker">🎄 Experiencia Navideña Interactiva</span>
+                    <h2 id="tree-section-title">El Árbol de Navidad de Los Gavilanes</h2>
+                    <p class="tree-panel-subtitle">
+                        Cambia las luces, lanza un show navideño, abre los regalos sorpresa o <strong>toca las ramas del árbol para colgar tus propios adornos</strong>.
+                    </p>
+                </div>
+
+                <!-- Cuenta regresiva dinámica -->
+                <div class="tree-countdown-box" id="treeCountdownBox">
+                    <div class="tree-countdown-label" id="treeCountdownLabel">⏳ Cuenta regresiva para Navidad</div>
+                    <div class="tree-countdown-grid" id="treeCountdownGrid">
+                        <div class="tree-countdown-cell">
+                            <span class="tree-countdown-num" id="cdDays">00</span>
+                            <span class="tree-countdown-unit">Días</span>
+                        </div>
+                        <div class="tree-countdown-cell">
+                            <span class="tree-countdown-num" id="cdHours">00</span>
+                            <span class="tree-countdown-unit">Horas</span>
+                        </div>
+                        <div class="tree-countdown-cell">
+                            <span class="tree-countdown-num" id="cdMins">00</span>
+                            <span class="tree-countdown-unit">Min</span>
+                        </div>
+                        <div class="tree-countdown-cell">
+                            <span class="tree-countdown-num" id="cdSecs">00</span>
+                            <span class="tree-countdown-unit">Seg</span>
+                        </div>
+                    </div>
+                    <div class="tree-countdown-celebration" id="treeCountdownCelebration"></div>
+                </div>
+
+                <!-- Controles de iluminación -->
+                <div class="tree-control-block">
+                    <div class="tree-control-title-row">
+                        <span class="tree-control-title">💡 Luces y Ambiente</span>
+                        <span class="tree-counter-badge" id="treeModeLabel">Modo: Cálido</span>
+                    </div>
+                    <div class="tree-mode-grid" role="group" aria-label="Modos de luces navideñas">
+                        <button type="button" class="tree-btn is-active" data-light-mode="warm" aria-pressed="true">✨ Cálido</button>
+                        <button type="button" class="tree-btn" data-light-mode="posada" aria-pressed="false">🌈 Posada</button>
+                        <button type="button" class="tree-btn" data-light-mode="winter" aria-pressed="false">❄️ Invierno</button>
+                        <button type="button" class="tree-btn" data-light-mode="rhythm" aria-pressed="false">🎵 Al ritmo</button>
+                    </div>
+                    <div class="tree-action-row">
+                        <button type="button" class="tree-btn tree-btn-power" id="treePowerBtn" aria-pressed="true">🔌 Apagar luces</button>
+                        <button type="button" class="tree-btn tree-btn-show" id="treeShowBtn">🎇 Show de Luces</button>
+                    </div>
+                </div>
+
+                <!-- Taller de decoración interactiva -->
+                <div class="tree-control-block">
+                    <div class="tree-control-title-row">
+                        <span class="tree-control-title">🎀 Decora el Árbol</span>
+                        <span class="tree-counter-badge" id="ornamentCountBadge">0 adornos tuyos</span>
+                    </div>
+                    <div class="ornament-palette" role="group" aria-label="Elegir adorno para colgar en el árbol">
+                        <button type="button" class="ornament-pick is-selected" data-pick="red" aria-pressed="true"><span class="pick-emoji">🔴</span>Roja</button>
+                        <button type="button" class="ornament-pick" data-pick="gold" aria-pressed="false"><span class="pick-emoji">🟡</span>Dorada</button>
+                        <button type="button" class="ornament-pick" data-pick="sapphire" aria-pressed="false"><span class="pick-emoji">💎</span>Zafiro</button>
+                        <button type="button" class="ornament-pick" data-pick="star" aria-pressed="false"><span class="pick-emoji">⭐</span>Estrella</button>
+                        <button type="button" class="ornament-pick" data-pick="snow" aria-pressed="false"><span class="pick-emoji">❄️</span>Copo</button>
+                        <button type="button" class="ornament-pick" data-pick="bell" aria-pressed="false"><span class="pick-emoji">🔔</span>Campana</button>
+                        <button type="button" class="ornament-pick" data-pick="candy" aria-pressed="false"><span class="pick-emoji">🍬</span>Bastón</button>
+                        <button type="button" class="ornament-pick" data-pick="chicken" aria-pressed="false"><span class="pick-emoji">🍗</span>Gavilán</button>
+                    </div>
+                    <div class="tree-mini-actions">
+                        <span class="tree-mini-hint">👆 Toca las ramas para colgar</span>
+                        <div class="tree-mini-btns">
+                            <button type="button" class="tree-btn tree-btn-subtle" id="treeUndoBtn" disabled>↩️ Deshacer</button>
+                            <button type="button" class="tree-btn tree-btn-subtle" id="treeClearBtn" disabled>🧹 Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progreso de regalos sorpresa -->
+                <div class="tree-gifts-tracker" id="treeGiftsTracker">
+                    <span class="tree-gifts-tracker-text" id="treeGiftsText">🎁 Regalos sorpresa por abrir: 0 / 3</span>
+                    <span class="tree-gifts-dots" aria-hidden="true">
+                        <span class="gift-dot" data-gift-dot="1">🎁</span>
+                        <span class="gift-dot" data-gift-dot="2">🎁</span>
+                        <span class="gift-dot" data-gift-dot="3">🎁</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
     <main class="content-section">
         <div class="info-grid">
             <div class="info-item">
@@ -752,6 +1300,6 @@
 
     tryAutoplay();
 })();
-</script></body>
+</script><script src="christmas-tree.js" defer></script></body>
 
 </html>
