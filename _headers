@@ -1,7 +1,28 @@
+# Cabeceras de seguridad HTTP para Cloudflare Pages (y Netlify)
+# Compatible al 100% con el index.html actual SIN modificarlo:
+# - script-src usa los hashes SHA-256 exactos de los 3 <script> inline de index.html
+#   (se incluyen hashes LF y CRLF para el bloque multilinea), evitando 'unsafe-inline' en JS.
+# - style-src permite 'unsafe-inline' y Google Fonts para mantener las animaciones y estilos actuales.
+# - frame-src limita iframes exclusivamente a Google Maps.
+
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-YJNf7K6OFNbmaZy/rZrsxFhUd8kFKYkcF1Dvr+XSnqg=' 'sha256-5+UTE3CuRPR5swjjQcCQq4zqsonKST9rFFyzjMxdWLg=' 'sha256-atx50csVIaXxpoypEzjZUK1WsZLhv/qc0ko4iQIFpts=' 'sha256-01vDqKSJntkenZfmvVkSqG8zO/YUn1PqNdKk6kRWXn0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; upgrade-insecure-requests
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+/*.html
+  Cache-Control: no-cache
+
+/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/*.ico
+  Cache-Control: public, max-age=31536000, immutable
+/*.mp3
+  Cache-Control: public, max-age=31536000, immutable
