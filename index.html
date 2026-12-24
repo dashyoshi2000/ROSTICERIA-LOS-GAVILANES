@@ -3,13 +3,32 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Rosticería Los Gavilanes</title>
     <meta name="description"
         content="Rosticería Los Gavilanes — tu local de confianza para pollo rostizado, piernas de pavo, pescuesos, tortillas y refrescos en Nextlalpan.">
+    <meta name="theme-color" content="#991b1b" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1612" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Los Gavilanes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <meta name="theme-color" content="#991b1b" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1612" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Los Gavilanes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="hero_gavilan_bg.jpg" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="christmas-tree.css">
     <style>
         :root {
             --primary: #e11d48;
@@ -30,19 +49,40 @@
             font-family: 'Outfit', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
         body {
             background-color: var(--light);
             color: var(--dark);
             min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a,
+        button,
+        [role="button"] {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .hero {
             position: relative;
-            height: 70vh;
-            min-height: 550px;
+            height: auto;
+            min-height: 70vh;
+            min-height: clamp(520px, 74svh, 760px);
+            padding: calc(114px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 20px)) 56px max(20px, env(safe-area-inset-left, 20px));
             background-image: url('hero_gavilan_bg.jpg');
             background-size: cover;
             background-position: center;
@@ -63,29 +103,30 @@
 
         .glass-card {
             position: relative;
+            z-index: 4;
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 30px;
-            padding: 50px;
+            padding: clamp(26px, 4.5vw, 50px) clamp(18px, 4vw, 48px);
             max-width: 700px;
-            width: 90%;
+            width: 100%;
             text-align: center;
             box-shadow: var(--box-shadow);
-            transform: translateY(40px);
+            transform: translateY(0);
             animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes slideUp {
             from {
                 opacity: 0;
-                transform: translateY(80px);
+                transform: translateY(28px);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(40px);
+                transform: translateY(0);
             }
         }
 
@@ -95,19 +136,21 @@
             color: #854d0e;
             padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: clamp(0.76rem, 1.4vw, 0.9rem);
             font-weight: 600;
             margin-bottom: 16px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
+            line-height: 1.35;
         }
 
         h1 {
-            font-size: 3.5rem;
+            font-size: clamp(2.1rem, 5.5vw, 3.5rem);
             color: var(--primary);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-weight: 700;
             line-height: 1.1;
+            text-wrap: balance;
         }
 
         .rating {
@@ -116,107 +159,95 @@
             gap: 8px;
             color: #d97706;
             font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 24px;
+            font-size: clamp(0.98rem, 1.8vw, 1.1rem);
+            margin-bottom: 20px;
         }
 
         p.description {
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
             color: #4b5563;
             line-height: 1.6;
-            margin-bottom: 36px;
+            margin-bottom: clamp(24px, 4vw, 34px);
+            text-wrap: pretty;
         }
 
         .cta-button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             background-color: var(--primary);
             color: white;
             text-decoration: none;
-            padding: 16px 40px;
+            padding: 14px 28px;
+            min-height: 48px;
             border-radius: 50px;
             font-weight: 600;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
+            font-size: 1.05rem;
+            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
             box-shadow: 0 8px 25px rgba(225, 29, 72, 0.3);
         }
 
-        .cta-button:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(225, 29, 72, 0.4);
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .cta-button:hover {
+                background-color: var(--primary-hover);
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(225, 29, 72, 0.4);
+            }
         }
 
         .content-section {
-            padding: 100px 20px 80px;
+            padding: clamp(44px, 6vw, 84px) max(20px, env(safe-area-inset-right, 20px)) clamp(44px, 6vw, 76px) max(20px, env(safe-area-inset-left, 20px));
             max-width: 1200px;
+            width: 100%;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 50px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
+            gap: clamp(24px, 4vw, 48px);
             align-items: center;
-        }
-
-        @media (max-width: 900px) {
-            .content-section {
-                grid-template-columns: 1fr;
-                gap: 40px;
-                padding: 60px 20px;
-            }
-
-            .glass-card {
-                transform: translateY(0);
-                padding: 40px 24px;
-            }
-
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            @keyframes slideUp {
-                to {
-                    transform: translateY(0);
-                }
-            }
         }
 
         .info-grid {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 22px;
         }
 
         .info-item {
             display: flex;
             align-items: center;
-            gap: 24px;
-            padding: 24px 30px;
+            gap: 22px;
+            padding: 24px 28px;
             background: white;
             border-radius: 20px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
             border-left: 4px solid transparent;
         }
 
-        .info-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            border-left-color: var(--primary);
+        @media (hover: hover) and (pointer: fine) {
+            .info-item:hover {
+                transform: translateX(8px);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                border-left-color: var(--primary);
+            }
         }
 
         .info-icon {
             background: #ffe4e6;
             color: #be123c;
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            font-size: 1.8rem;
+            font-size: 1.75rem;
         }
 
         .info-item:nth-child(2) .info-icon {
@@ -229,8 +260,12 @@
             color: #15803d;
         }
 
+        .info-text {
+            min-width: 0;
+        }
+
         .info-text h3 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             margin-bottom: 6px;
             color: #111827;
         }
@@ -238,21 +273,22 @@
         .info-text p {
             color: #6b7280;
             line-height: 1.5;
-            font-size: 1.1rem;
+            font-size: 1.04rem;
         }
 
         .map-wrapper {
             position: relative;
             padding: 10px;
             background: white;
-            border-radius: 30px;
+            border-radius: 28px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            width: 100%;
         }
 
         .map-container {
             border-radius: 20px;
             overflow: hidden;
-            height: 500px;
+            height: 480px;
             position: relative;
         }
 
@@ -260,17 +296,20 @@
             width: 100%;
             height: 100%;
             border: none;
+            display: block;
             filter: contrast(1.05) saturate(1.1);
             transition: filter 0.3s ease;
         }
 
-        .map-container:hover iframe {
-            filter: contrast(1.1) saturate(1.2);
+        @media (hover: hover) and (pointer: fine) {
+            .map-container:hover iframe {
+                filter: contrast(1.1) saturate(1.2);
+            }
         }
 
         footer {
             text-align: center;
-            padding: 40px 20px;
+            padding: 36px max(20px, env(safe-area-inset-right, 20px)) calc(44px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 20px));
             color: #6b7280;
             font-size: 1rem;
             margin-top: auto;
@@ -279,7 +318,7 @@
         }
 
         .footer-logo {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 700;
             color: var(--primary);
             margin-bottom: 10px;
@@ -287,60 +326,65 @@
 
         .products-section {
             background: linear-gradient(135deg, #fff1f2, #fff7ed);
-            padding: 80px 20px;
+            padding: clamp(48px, 6vw, 80px) max(20px, env(safe-area-inset-right, 20px)) clamp(52px, 6vw, 80px) max(20px, env(safe-area-inset-left, 20px));
             border-top: 1px solid #fecdd3;
         }
 
         .products-inner {
             max-width: 1200px;
+            width: 100%;
             margin: 0 auto;
         }
 
         .products-title {
-            font-size: 2.5rem;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
             font-weight: 700;
             color: var(--dark);
             text-align: center;
             margin-bottom: 10px;
+            text-wrap: balance;
         }
 
         .products-subtitle {
             text-align: center;
             color: #6b7280;
-            font-size: 1.2rem;
-            margin-bottom: 50px;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: clamp(28px, 4vw, 48px);
+            text-wrap: pretty;
         }
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
         }
 
         .product-card {
             background: white;
             border-radius: 24px;
-            padding: 36px 28px;
+            padding: 34px 26px;
             text-align: center;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
             border-bottom: 4px solid transparent;
         }
 
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-            border-bottom-color: var(--primary);
+        @media (hover: hover) and (pointer: fine) {
+            .product-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                border-bottom-color: var(--primary);
+            }
         }
 
         .product-emoji {
-            font-size: 3.5rem;
-            margin-bottom: 16px;
+            font-size: 3.3rem;
+            margin-bottom: 14px;
             line-height: 1;
         }
 
         .product-card h3 {
-            font-size: 1.3rem;
+            font-size: 1.28rem;
             font-weight: 700;
             color: var(--dark);
             margin-bottom: 10px;
@@ -352,7 +396,8 @@
             line-height: 1.5;
         }
     
-.theme-toggle{position:fixed;top:16px;right:16px;z-index:1000;background:#fff;color:#881337;border:2px solid #be123c;border-radius:30px;padding:11px 17px;cursor:pointer;font-size:16px;font-weight:700;box-shadow:0 4px 16px #0004}
+.theme-toggle{position:fixed;top:max(12px,calc(env(safe-area-inset-top,0px) + 8px));right:max(12px,calc(env(safe-area-inset-right,0px) + 8px));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:#fff;color:#881337;border:2px solid #be123c;border-radius:30px;padding:10px 16px;cursor:pointer;font-size:15px;font-weight:700;box-shadow:0 4px 16px #0004;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.theme-toggle:active{transform:scale(.97)}
 .theme-toggle:focus-visible{outline:3px solid #facc15;outline-offset:3px}
 :root[data-theme="dark"]{color-scheme:dark;--primary:#fb7185;--primary-hover:#e11d48;--dark:#f8fafc;--light:#0f172a;--glass-bg:rgba(25,35,55,.96);--glass-border:#475569;--box-shadow:0 10px 40px #0006}
 :root[data-theme="dark"] .info-item,:root[data-theme="dark"] .product-card,:root[data-theme="dark"] .map-wrapper,:root[data-theme="dark"] footer{background:#1e293b;color:#f8fafc}
@@ -365,15 +410,14 @@
 :root[data-theme="dark"] .theme-toggle{background:#1e293b;color:#fff;border-color:#fda4af}
 :root[data-theme="dark"] .cta-button{background:#be123c;color:#fff}
 :root[data-theme="dark"] .cta-button:hover{background:#9f1239}
-@media(max-width:480px){.theme-toggle{top:10px;right:10px;padding:9px 12px;font-size:14px}}
 
 /* Diciembre: Navidad, posadas, luces, nieve y fiestas de fin de año */
 :root[data-december="on"]{--primary:#dc2626;--primary-hover:#b91c1c;--light:#fdfbf7;--dark:#14281d;--glass-bg:rgba(255,253,248,.94);--glass-border:rgba(251,191,36,.55)}
-.december-ribbon{display:none;padding:16px 20px;text-align:center;background:linear-gradient(90deg,#991b1b,#14532d,#991b1b);color:#fef9c3;font-weight:700;font-size:clamp(15px,2.2vw,21px);border-top:2px solid #fbbf24;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(20,83,45,.28);letter-spacing:.3px}
+.december-ribbon{display:none;padding:16px max(20px,env(safe-area-inset-right,20px)) 16px max(20px,env(safe-area-inset-left,20px));text-align:center;background:linear-gradient(90deg,#991b1b,#14532d,#991b1b);color:#fef9c3;font-weight:700;font-size:clamp(14px,2.1vw,20px);line-height:1.45;border-top:2px solid #fbbf24;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(20,83,45,.28);letter-spacing:.25px;text-wrap:balance}
 :root[data-december="on"] .december-ribbon{display:block}
 
 /* Serie de luces navideñas en la parte superior del Hero */
-.christmas-lights{display:none;position:absolute;top:0;left:0;right:0;z-index:3;justify-content:space-around;padding:0 12px;pointer-events:none;overflow:hidden;height:52px}
+.christmas-lights{display:none;position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:3;justify-content:space-around;padding:0 max(12px,env(safe-area-inset-right,12px)) 0 max(12px,env(safe-area-inset-left,12px));pointer-events:none;overflow:hidden;height:52px}
 :root[data-december="on"] .christmas-lights{display:flex}
 .christmas-lights::before{content:'';position:absolute;top:8px;left:0;right:0;height:3px;background:rgba(20,83,45,.85);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .light-bulb{position:relative;top:10px;width:14px;height:22px;border-radius:50% 50% 55% 55%;background:var(--bulb-color,#fbbf24);box-shadow:0 0 12px 3px var(--bulb-color,#fbbf24);animation:twinkle 2.2s ease-in-out infinite alternate}
@@ -382,7 +426,7 @@
 .light-bulb:nth-child(3n){animation-delay:1.3s}
 @keyframes twinkle{0%{opacity:.55;transform:scale(.94);filter:brightness(.85)}100%{opacity:1;transform:scale(1.06);filter:brightness(1.25)}}
 
-.december-decoration{display:none;position:absolute;z-index:2;left:0;right:0;top:52px;pointer-events:none;justify-content:space-around;font-size:clamp(24px,3.8vw,42px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
+.december-decoration{display:none;position:absolute;z-index:2;left:0;right:0;top:calc(50px + env(safe-area-inset-top,0px));pointer-events:none;justify-content:space-around;padding:0 max(10px,env(safe-area-inset-right,10px)) 0 max(10px,env(safe-area-inset-left,10px));font-size:clamp(22px,3.6vw,40px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
 :root[data-december="on"] .december-decoration{display:flex}
 .december-decoration span{animation:float-winter 4s ease-in-out infinite alternate}
 .december-decoration span:nth-child(even){animation-delay:1.2s}
@@ -402,19 +446,20 @@
 :root[data-december="on"] .info-item:nth-child(3) .info-icon{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
 
 /* Tarjeta destacada de Especiales de Diciembre */
-.december-promo-banner{display:none;background:linear-gradient(135deg,#991b1b 0%,#14532d 62%,#0f3d24 100%);color:#fffdf7;border-radius:26px;padding:34px 36px;margin-bottom:44px;border:2px solid #fbbf24;box-shadow:0 16px 36px rgba(20,83,45,.24);position:relative;overflow:hidden}
-:root[data-december="on"] .december-promo-banner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.december-promo-content{flex:1 1 480px}
-.december-promo-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.2);border:1px solid #fbbf24;color:#fef08a;padding:5px 14px;border-radius:999px;font-size:.88rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
-.december-promo-content h3{font-size:clamp(1.5rem,2.6vw,2.1rem);color:#fef9c3;margin-bottom:10px;line-height:1.2}
-.december-promo-content p{color:#ecfdf5;font-size:1.08rem;line-height:1.6;margin-bottom:16px}
-.december-promo-highlights{display:flex;flex-wrap:wrap;gap:10px}
-.december-promo-pill{background:rgba(255,255,255,.14);border:1px solid rgba(254,240,138,.45);color:#fffdf7;padding:7px 14px;border-radius:12px;font-size:.95rem;font-weight:600}
-.december-promo-cta{display:inline-flex;align-items:center;gap:10px;background:#fbbf24;color:#450a0a;font-weight:800;font-size:1.08rem;padding:15px 28px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s ease,background .25s ease;white-space:nowrap}
-.december-promo-cta:hover{background:#f59e0b;transform:translateY(-3px)}
+.december-promo-banner{display:none;background:linear-gradient(135deg,#991b1b 0%,#14532d 62%,#0f3d24 100%);color:#fffdf7;border-radius:26px;padding:clamp(22px,3.4vw,36px);margin-bottom:clamp(28px,4vw,44px);border:2px solid #fbbf24;box-shadow:0 16px 36px rgba(20,83,45,.24);position:relative;overflow:hidden}
+:root[data-december="on"] .december-promo-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.december-promo-content{flex:1 1 420px;min-width:0}
+.december-promo-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.2);border:1px solid #fbbf24;color:#fef08a;padding:5px 14px;border-radius:999px;font-size:clamp(.76rem,1.4vw,.88rem);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.december-promo-content h3{font-size:clamp(1.38rem,2.6vw,2.1rem);color:#fef9c3;margin-bottom:10px;line-height:1.2;text-wrap:balance}
+.december-promo-content p{color:#ecfdf5;font-size:clamp(.96rem,1.7vw,1.08rem);line-height:1.6;margin-bottom:16px}
+.december-promo-highlights{display:flex;flex-wrap:wrap;gap:8px}
+.december-promo-pill{background:rgba(255,255,255,.14);border:1px solid rgba(254,240,138,.45);color:#fffdf7;padding:7px 13px;border-radius:12px;font-size:clamp(.84rem,1.5vw,.95rem);font-weight:600}
+.december-promo-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fbbf24;color:#450a0a;font-weight:800;font-size:1.05rem;min-height:48px;padding:14px 28px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s ease,background .25s ease;white-space:nowrap}
+.december-promo-cta:active{transform:scale(.98)}
+@media (hover: hover) and (pointer: fine){.december-promo-cta:hover{background:#f59e0b;transform:translateY(-3px)}}
 
 /* Etiquetas de temporada en las tarjetas de productos */
-.seasonal-tag{display:none;margin-bottom:12px;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#dcfce7;color:#14532d;border:1px solid #16a34a}
+.seasonal-tag{display:none;margin-bottom:12px;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#dcfce7;color:#14532d;border:1px solid #16a34a}
 :root[data-december="on"] .seasonal-tag{display:inline-block}
 :root[data-december="on"] .product-card.seasonal-star{border:2px solid #dc2626;background:linear-gradient(180deg,#ffffff,#fef2f2)}
 
@@ -432,12 +477,6 @@
 :root[data-theme="dark"][data-december="on"] .products-subtitle{color:#d1fae5}
 :root[data-theme="dark"][data-december="on"] .rating{color:#fbbf24}
 :root[data-theme="dark"][data-december="on"] .badge{background:linear-gradient(135deg,#991b1b,#14532d);color:#fef08a}
-@media(max-width:600px){
-  .december-decoration{top:58px;font-size:22px}
-  .light-bulb{width:10px;height:16px}
-  .december-promo-banner{padding:24px 20px}
-  .december-promo-cta{width:100%;justify-content:center}
-}
 
 /* Caída continua y suave de nieve */
 .december-scene{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden}
@@ -452,53 +491,59 @@
 }
 @media(prefers-reduced-motion:reduce){.december-scene,.light-bulb,.december-decoration span{animation:none!important}.december-scene{display:none}}
 
-.hero-cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: center; }
-        .hero-cta-actions .cta-button { padding: 14px 24px; font-size: 1rem; }
+.hero-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: center; }
+        .hero-cta-actions .cta-button { padding: 13px 22px; font-size: 1rem; min-height: 48px; }
         .hero-cta-actions .cta-maps { background: #334155; color: #fff; box-shadow: 0 8px 25px #0003; }
         .hero-cta-actions .cta-maps:hover { background: #1e293b; }
-        html { scroll-behavior: smooth; }
-        #menu { scroll-margin-top: 25px; }
-        @media (max-width: 480px) { .hero-cta-actions { flex-direction: column; } .hero-cta-actions .cta-button { width: 100%; } }
+        #menu { scroll-margin-top: calc(24px + env(safe-area-inset-top, 0px)); }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-        .road-notice { display:flex; align-items:flex-start; gap:22px; max-width:1150px; margin:70px auto 0; padding:28px 32px; border:2px solid #fb923c; border-left:8px solid #ea580c; border-radius:22px; background:#fff7ed; color:#431407; box-shadow:0 12px 30px #0002; }
-        .road-notice-icon { font-size:3rem; line-height:1; }
-        .road-notice-label { font-size:1rem; text-transform:uppercase; font-weight:800; letter-spacing:.08em; color:#9a3412; }
-        .road-notice h2 { font-size:clamp(1.75rem,3.5vw,2.5rem); margin:6px 0 16px; color:#7c2d12; }
-        .road-notice p { font-size:clamp(1.15rem,1.65vw,1.35rem); line-height:1.65; margin:12px 0; }
+        .road-notice { display:flex; align-items:flex-start; gap:20px; width:min(1160px,calc(100% - 40px)); max-width:1160px; margin:clamp(28px,4.5vw,52px) auto 0; padding:clamp(20px,3vw,30px) clamp(18px,3.2vw,34px); border:2px solid #fb923c; border-left:8px solid #ea580c; border-radius:22px; background:#fff7ed; color:#431407; box-shadow:0 12px 30px #0002; }
+        .road-notice-icon { font-size:clamp(2rem,3.6vw,3rem); line-height:1; flex-shrink:0; }
+        .road-notice-label { font-size:clamp(.82rem,1.4vw,.96rem); text-transform:uppercase; font-weight:800; letter-spacing:.08em; color:#9a3412; }
+        .road-notice h2 { font-size:clamp(1.45rem,3.2vw,2.3rem); margin:6px 0 12px; color:#7c2d12; line-height:1.2; text-wrap:balance; }
+        .road-notice p { font-size:clamp(1rem,1.55vw,1.25rem); line-height:1.6; margin:10px 0; }
         .phone-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
-        .phone-list a { display:block; padding:12px 8px; text-align:center; font-size:1rem; font-weight:700; color:#9f1239; background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; text-decoration:none; }
+        .phone-list a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:10px 10px; text-align:center; font-size:.98rem; font-weight:700; font-variant-numeric:tabular-nums; color:#9f1239; background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; text-decoration:none; transition:background .2s ease,transform .15s ease; }
+        .phone-list a:active { transform:scale(.98); }
         .phone-list a:hover,.phone-list a:focus-visible { background:#ffe4e6; text-decoration:underline; }
         .contact-info .info-text { min-width:0; width:100%; }
         :root[data-theme="dark"] .road-notice { background:#302034; color:#fce7d1; border-color:#fdba74; border-left-color:#fb923c; }
         :root[data-theme="dark"] .road-notice h2,:root[data-theme="dark"] .road-notice-label { color:#fdba74; }
         :root[data-theme="dark"] .phone-list a { background:#39243e; color:#ffe4e6; border-color:#a78bfa; }
         :root[data-theme="dark"] .phone-list a:hover { background:#4c3151; }
-        @media(max-width:760px) { .road-notice {margin:38px 16px 0;padding:22px 18px;gap:12px}.road-notice-icon{font-size:2rem}.phone-list{grid-template-columns:1fr}.info-item{padding:20px 16px;gap:12px} }
 
         /* Botón flotante de música (Play / Pausa) */
         .music-toggle {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+            right: max(16px, calc(env(safe-area-inset-right, 0px) + 10px));
             z-index: 1000;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            min-height: 44px;
             background: #fff;
             color: #881337;
             border: 2px solid #be123c;
             border-radius: 999px;
-            padding: 12px 18px;
+            padding: 10px 18px;
             cursor: pointer;
             font-size: 15px;
             font-weight: 700;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
-        .music-toggle:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        .music-toggle:active {
+            transform: scale(0.97);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .music-toggle:hover,
+            .theme-toggle:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+            }
         }
         .music-toggle:focus-visible {
             outline: 3px solid #facc15;
@@ -529,14 +574,235 @@
             color: #fef9c3;
             border-color: #fbbf24;
         }
-        @media(max-width:480px) {
-            .music-toggle {
-                bottom: 14px;
-                right: 14px;
-                padding: 10px 14px;
-                font-size: 14px;
+
+        /* ==========================================================================
+           Optimización Multi-Dispositivo: Tablets (iPad/Android), iPhone, Android y PC
+           ========================================================================== */
+
+        /* Tablets y laptops compactas (641px - 1024px) */
+        @media (max-width: 1024px) {
+            .content-section {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding: 48px max(22px, env(safe-area-inset-right, 22px)) 52px max(22px, env(safe-area-inset-left, 22px));
+            }
+
+            .info-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .info-item.contact-info {
+                grid-column: 1 / -1;
+            }
+
+            .contact-info .phone-list {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            .map-container {
+                height: 390px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            footer {
+                padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
             }
         }
+
+        @media (max-width: 820px) {
+            .contact-info .phone-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .december-promo-content {
+                flex: 1 1 100%;
+            }
+        }
+
+        /* Optimización GPU para nieve en pantallas táctiles / móviles */
+        @media (max-width: 768px), (pointer: coarse) {
+            .december-scene .flake:nth-child(even) {
+                display: none;
+            }
+
+            .december-scene .flake {
+                filter: none;
+                will-change: transform;
+            }
+        }
+
+        /* Celulares Android e iPhone (<= 640px) */
+        @media (max-width: 640px) {
+            .hero {
+                min-height: 62vh;
+                min-height: clamp(460px, 68svh, 640px);
+                padding: calc(96px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 14px)) 34px max(14px, env(safe-area-inset-left, 14px));
+            }
+
+            .glass-card {
+                border-radius: 24px;
+                padding: 26px 18px;
+            }
+
+            .december-decoration {
+                top: calc(46px + env(safe-area-inset-top, 0px));
+                font-size: 22px;
+            }
+
+            .light-bulb {
+                width: 11px;
+                height: 17px;
+            }
+
+            .road-notice {
+                width: calc(100% - 28px);
+                margin: 26px auto 0;
+                padding: 20px 16px;
+                gap: 10px;
+                flex-direction: column;
+                border-radius: 18px;
+            }
+
+            .content-section {
+                padding: 36px max(14px, env(safe-area-inset-right, 14px)) 44px max(14px, env(safe-area-inset-left, 14px));
+                gap: 24px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .info-item {
+                padding: 18px 16px;
+                gap: 14px;
+                align-items: flex-start;
+                border-radius: 18px;
+            }
+
+            .info-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.45rem;
+            }
+
+            .info-text h3 {
+                font-size: 1.15rem;
+            }
+
+            .info-text p {
+                font-size: 0.98rem;
+            }
+
+            .map-wrapper {
+                padding: 8px;
+                border-radius: 22px;
+            }
+
+            .map-container {
+                height: 300px;
+                border-radius: 16px;
+            }
+
+            .products-section {
+                padding: 48px max(14px, env(safe-area-inset-right, 14px)) 52px max(14px, env(safe-area-inset-left, 14px));
+            }
+
+            .december-promo-banner {
+                padding: 22px 18px;
+                border-radius: 20px;
+                gap: 18px;
+            }
+
+            .december-promo-cta {
+                width: 100%;
+                padding: 13px 20px;
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .product-card {
+                padding: 26px 20px;
+                border-radius: 20px;
+            }
+
+            .product-emoji {
+                font-size: 2.9rem;
+                margin-bottom: 12px;
+            }
+
+            footer {
+                font-size: 0.94rem;
+                padding: 30px max(16px, env(safe-area-inset-right, 16px)) calc(84px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 16px));
+            }
+        }
+
+        /* Celulares compactos (iPhone SE, Android pequeños <= 480px) */
+        @media (max-width: 480px) {
+            .hero-cta-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-cta-actions .cta-button {
+                width: 100%;
+                padding: 13px 18px;
+                font-size: 0.98rem;
+            }
+
+            .theme-toggle {
+                padding: 8px 13px;
+                font-size: 13.5px;
+                min-height: 42px;
+            }
+
+            .music-toggle {
+                padding: 9px 14px;
+                font-size: 13.5px;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 419px) {
+            .contact-info .phone-list {
+                grid-template-columns: 1fr;
+            }
+
+            .christmas-lights .light-bulb:nth-child(3n) {
+                display: none;
+            }
+        }
+
+        /* Celulares en orientación horizontal (Landscape) */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                min-height: auto;
+                padding: calc(74px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 20px)) 28px max(20px, env(safe-area-inset-left, 20px));
+            }
+
+            .december-decoration {
+                display: none !important;
+            }
+
+            .glass-card {
+                padding: 22px 24px;
+            }
+
+            .map-container {
+                height: 240px;
+            }
+        }
+
         @media(prefers-reduced-motion:reduce) {
             .music-toggle.is-playing { animation: none; }
         }
@@ -545,7 +811,7 @@
 
 <body><div class="december-scene" aria-hidden="true"><span class="flake" style="--x:4vw;--s:18px;--dur:17.5s;--delay:-3.8s;--sway:4vw">❄&#xFE0E;</span><span class="flake" style="--x:9vw;--s:14px;--dur:20.5s;--delay:-11.4s;--sway:-3vw">❅</span><span class="flake" style="--x:14vw;--s:24px;--dur:16.0s;--delay:-2.4s;--sway:5vw">❆</span><span class="flake" style="--x:19vw;--s:16px;--dur:19.0s;--delay:-8.8s;--sway:-4vw">❅</span><span class="flake" style="--x:24vw;--s:22px;--dur:17.0s;--delay:-13.2s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:29vw;--s:15px;--dur:22.0s;--delay:-6.5s;--sway:-5vw">❅</span><span class="flake" style="--x:34vw;--s:26px;--dur:15.5s;--delay:-1.7s;--sway:4vw">❆</span><span class="flake" style="--x:39vw;--s:17px;--dur:19.8s;--delay:-10.4s;--sway:-3vw">❅</span><span class="flake" style="--x:44vw;--s:20px;--dur:18.0s;--delay:-14.8s;--sway:5vw">❄&#xFE0E;</span><span class="flake" style="--x:49vw;--s:13px;--dur:21.2s;--delay:-5.1s;--sway:-4vw">❅</span><span class="flake" style="--x:54vw;--s:25px;--dur:16.4s;--delay:-11.0s;--sway:6vw">❆</span><span class="flake" style="--x:59vw;--s:18px;--dur:18.8s;--delay:-3.0s;--sway:-5vw">❅</span><span class="flake" style="--x:64vw;--s:22px;--dur:17.2s;--delay:-7.9s;--sway:4vw">❄&#xFE0E;</span><span class="flake" style="--x:69vw;--s:15px;--dur:21.6s;--delay:-14.4s;--sway:-3vw">❅</span><span class="flake" style="--x:74vw;--s:27px;--dur:15.8s;--delay:-5.7s;--sway:5vw">❆</span><span class="flake" style="--x:79vw;--s:16px;--dur:19.4s;--delay:-9.5s;--sway:-4vw">❅</span><span class="flake" style="--x:84vw;--s:21px;--dur:16.8s;--delay:-0.9s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:89vw;--s:14px;--dur:20.8s;--delay:-12.4s;--sway:-3vw">❅</span><span class="flake" style="--x:94vw;--s:23px;--dur:16.6s;--delay:-4.4s;--sway:4vw">❆</span><span class="flake" style="--x:7vw;--s:20px;--dur:18.4s;--delay:-7.3s;--sway:5vw">❆</span><span class="flake" style="--x:16vw;--s:13px;--dur:22.4s;--delay:-15.6s;--sway:-4vw">❅</span><span class="flake" style="--x:27vw;--s:19px;--dur:17.8s;--delay:-3.3s;--sway:3vw">❄&#xFE0E;</span><span class="flake" style="--x:37vw;--s:24px;--dur:16.2s;--delay:-11.3s;--sway:-5vw">❆</span><span class="flake" style="--x:47vw;--s:16px;--dur:20.0s;--delay:-6.8s;--sway:4vw">❅</span><span class="flake" style="--x:57vw;--s:14px;--dur:21.8s;--delay:-13.8s;--sway:-3vw">❅</span><span class="flake" style="--x:67vw;--s:21px;--dur:17.0s;--delay:-1.5s;--sway:5vw">❄&#xFE0E;</span><span class="flake" style="--x:77vw;--s:18px;--dur:19.2s;--delay:-8.4s;--sway:-4vw">❆</span><span class="flake" style="--x:87vw;--s:25px;--dur:16.3s;--delay:-5.3s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:96vw;--s:15px;--dur:20.4s;--delay:-10.8s;--sway:-3vw">❅</span><span class="flake" style="--x:12vw;--s:28px;--dur:15.2s;--delay:-6.1s;--sway:4vw">❆</span><span class="flake" style="--x:52vw;--s:23px;--dur:17.4s;--delay:-13.0s;--sway:-5vw">❄&#xFE0E;</span><span class="flake" style="--x:82vw;--s:17px;--dur:18.9s;--delay:-2.0s;--sway:3vw">❆</span></div>
 <button type="button" id="themeToggle" class="theme-toggle" aria-label="Activar tema oscuro" aria-pressed="false">🌙 Modo oscuro</button>
-<audio id="bgMusic" src="musica_navidad.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" src="musica_navidad.mp3" loop preload="none"></audio>
 <button type="button" id="musicToggle" class="music-toggle" aria-label="Reproducir música de fondo" aria-pressed="false">▶️ Música</button>
 
     <header class="hero">
@@ -575,7 +841,6 @@
             </p>
             <div class="hero-cta-actions">
                 <a href="#menu" class="cta-button">🍗 Ver menú navideño</a>
-                <a href="#arbol-navidad" class="cta-button cta-tree">🎄 Nuestro Árbol</a>
                 <a href="https://maps.app.goo.gl/VkP6N3KNesrVycSb7" target="_blank" rel="noopener noreferrer" class="cta-button cta-maps">📍 Ver en Maps</a>
             </div>
         </div>
@@ -591,552 +856,6 @@
             <p><strong>¡Seguimos abiertos y dando servicio!</strong> Si no puedes llegar a nuestra rosticería, llámanos y nosotros vamos hasta ti.</p>
         </div>
     </aside>
-
-    <!-- Sección interactiva: Árbol de Navidad de Los Gavilanes -->
-    <section class="christmas-tree-section" id="arbol-navidad" aria-labelledby="tree-section-title">
-        <div class="tree-showcase-card">
-            <div class="tree-stage" id="treeStage">
-                <div class="tree-aurora" aria-hidden="true"></div>
-                <div class="tree-bokeh" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <canvas class="tree-sparkle-canvas" id="treeSparkleCanvas" aria-hidden="true"></canvas>
-
-                <div class="tree-stage-hint">
-                    <span class="tree-hint-pill">✨ Toca la estrella, los regalos o el árbol</span>
-                    <button type="button" id="treeChimeToggle" class="tree-sound-chip" aria-pressed="true" aria-label="Desactivar sonidos navideños del árbol">🔔 Sonido: Sí</button>
-                </div>
-
-                <svg id="gavilanesTreeSvg" class="gavilanes-tree-svg" viewBox="0 0 560 660" role="img" aria-labelledby="treeSvgTitle treeSvgDesc">
-                    <title id="treeSvgTitle">Árbol de Navidad interactivo de Rosticería Los Gavilanes</title>
-                    <desc id="treeSvgDesc">Árbol de pino navideño iluminado con estrella dorada, guirnaldas, series de luces, esferas interactivas y tres regalos sorpresa en la base.</desc>
-                    <defs>
-                        <radialGradient id="treeGlowBg" cx="50%" cy="48%" r="50%">
-                            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.34" />
-                            <stop offset="42%" stop-color="#f59e0b" stop-opacity="0.16" />
-                            <stop offset="72%" stop-color="#10b981" stop-opacity="0.1" />
-                            <stop offset="100%" stop-color="#040d17" stop-opacity="0" />
-                        </radialGradient>
-                        <radialGradient id="moonGrad" cx="35%" cy="35%" r="65%">
-                            <stop offset="0%" stop-color="#fffef0" />
-                            <stop offset="65%" stop-color="#fef08a" />
-                            <stop offset="100%" stop-color="#f59e0b" />
-                        </radialGradient>
-                        <linearGradient id="snowHillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#f8fafc" />
-                            <stop offset="55%" stop-color="#dbeafe" />
-                            <stop offset="100%" stop-color="#94a3b8" />
-                        </linearGradient>
-                        <radialGradient id="skirtGrad" cx="50%" cy="35%" r="62%">
-                            <stop offset="0%" stop-color="#ef4444" />
-                            <stop offset="55%" stop-color="#991b1b" />
-                            <stop offset="100%" stop-color="#450a0a" />
-                        </radialGradient>
-                        <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#2c1408" />
-                            <stop offset="35%" stop-color="#6b381b" />
-                            <stop offset="65%" stop-color="#4f2711" />
-                            <stop offset="100%" stop-color="#230e05" />
-                        </linearGradient>
-                        <linearGradient id="pineDeep" x1="50%" y1="0%" x2="50%" y2="100%">
-                            <stop offset="0%" stop-color="#15803d" />
-                            <stop offset="48%" stop-color="#0f5c30" />
-                            <stop offset="100%" stop-color="#052e18" />
-                        </linearGradient>
-                        <linearGradient id="pineLush" x1="50%" y1="0%" x2="50%" y2="100%">
-                            <stop offset="0%" stop-color="#22a452" />
-                            <stop offset="52%" stop-color="#146c38" />
-                            <stop offset="100%" stop-color="#073b1f" />
-                        </linearGradient>
-                        <linearGradient id="pineHighlight" x1="50%" y1="0%" x2="50%" y2="100%">
-                            <stop offset="0%" stop-color="#4ade80" stop-opacity="0.42" />
-                            <stop offset="60%" stop-color="#16a34a" stop-opacity="0.14" />
-                            <stop offset="100%" stop-color="#052e18" stop-opacity="0" />
-                        </linearGradient>
-                        <linearGradient id="snowTipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
-                            <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.55" />
-                        </linearGradient>
-                        <linearGradient id="garlandGold" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#b45309" />
-                            <stop offset="28%" stop-color="#fef08a" />
-                            <stop offset="52%" stop-color="#f59e0b" />
-                            <stop offset="76%" stop-color="#fef9c3" />
-                            <stop offset="100%" stop-color="#b45309" />
-                        </linearGradient>
-                        <radialGradient id="starAuraGrad" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
-                            <stop offset="35%" stop-color="#fbbf24" stop-opacity="0.55" />
-                            <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.16" />
-                            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-                        </radialGradient>
-                        <linearGradient id="starFacetLight" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fffef2" />
-                            <stop offset="45%" stop-color="#fde047" />
-                            <stop offset="100%" stop-color="#d97706" />
-                        </linearGradient>
-                        <linearGradient id="starFacetDark" x1="100%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#fbbf24" />
-                            <stop offset="100%" stop-color="#92400e" />
-                        </linearGradient>
-                        <radialGradient id="baubleRed" cx="34%" cy="28%" r="70%">
-                            <stop offset="0%" stop-color="#fecaca" />
-                            <stop offset="24%" stop-color="#ef4444" />
-                            <stop offset="75%" stop-color="#991b1b" />
-                            <stop offset="100%" stop-color="#450a0a" />
-                        </radialGradient>
-                        <radialGradient id="baubleGold" cx="34%" cy="28%" r="70%">
-                            <stop offset="0%" stop-color="#fffbeb" />
-                            <stop offset="26%" stop-color="#facc15" />
-                            <stop offset="75%" stop-color="#b45309" />
-                            <stop offset="100%" stop-color="#713f12" />
-                        </radialGradient>
-                        <radialGradient id="baubleSapphire" cx="34%" cy="28%" r="70%">
-                            <stop offset="0%" stop-color="#e0f2fe" />
-                            <stop offset="26%" stop-color="#38bdf8" />
-                            <stop offset="75%" stop-color="#1d4ed8" />
-                            <stop offset="100%" stop-color="#172554" />
-                        </radialGradient>
-                        <radialGradient id="baublePearl" cx="34%" cy="28%" r="70%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="42%" stop-color="#fef3c7" />
-                            <stop offset="82%" stop-color="#cbd5e1" />
-                            <stop offset="100%" stop-color="#64748b" />
-                        </radialGradient>
-                        <radialGradient id="baubleEmerald" cx="34%" cy="28%" r="70%">
-                            <stop offset="0%" stop-color="#d1fae5" />
-                            <stop offset="28%" stop-color="#10b981" />
-                            <stop offset="78%" stop-color="#065f46" />
-                            <stop offset="100%" stop-color="#022c22" />
-                        </radialGradient>
-                        <linearGradient id="giftRedBox" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ef4444" />
-                            <stop offset="100%" stop-color="#991b1b" />
-                        </linearGradient>
-                        <linearGradient id="giftGoldBox" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fde68a" />
-                            <stop offset="55%" stop-color="#f59e0b" />
-                            <stop offset="100%" stop-color="#b45309" />
-                        </linearGradient>
-                        <linearGradient id="giftGreenBox" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#22c55e" />
-                            <stop offset="100%" stop-color="#14532d" />
-                        </linearGradient>
-                        <linearGradient id="ribbonGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#fef9c3" />
-                            <stop offset="50%" stop-color="#fbbf24" />
-                            <stop offset="100%" stop-color="#b45309" />
-                        </linearGradient>
-                        <linearGradient id="ribbonCrimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#fca5a5" />
-                            <stop offset="45%" stop-color="#dc2626" />
-                            <stop offset="100%" stop-color="#7f1d1d" />
-                        </linearGradient>
-                        <radialGradient id="giftOpenGlow" cx="50%" cy="85%" r="60%">
-                            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
-                            <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.45" />
-                            <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
-                        </radialGradient>
-                        <mask id="crescentMask">
-                            <rect x="440" y="42" width="80" height="80" fill="white" />
-                            <circle cx="496" cy="70" r="21" fill="black" />
-                        </mask>
-                    </defs>
-
-                    <!-- Cielo nocturno: luna creciente y estrellas -->
-                    <g aria-hidden="true">
-                        <circle cx="484" cy="78" r="23" fill="url(#moonGrad)" mask="url(#crescentMask)" opacity="0.9" />
-                        <circle class="sky-star" cx="62" cy="72" r="2.2" fill="#fef9c3" />
-                        <circle class="sky-star" cx="118" cy="112" r="1.7" fill="#e0f2fe" />
-                        <circle class="sky-star" cx="164" cy="64" r="2.5" fill="#fde68a" />
-                        <circle class="sky-star" cx="212" cy="94" r="1.5" fill="#ffffff" />
-                        <circle class="sky-star" cx="352" cy="84" r="2.1" fill="#fef08a" />
-                        <circle class="sky-star" cx="408" cy="58" r="2.4" fill="#e0f2fe" />
-                        <circle class="sky-star" cx="436" cy="134" r="1.8" fill="#fef9c3" />
-                        <circle class="sky-star" cx="84" cy="182" r="1.9" fill="#fde68a" />
-                        <circle class="sky-star" cx="494" cy="176" r="2" fill="#ffffff" />
-                        <circle class="sky-star" cx="44" cy="288" r="1.6" fill="#e0f2fe" />
-                        <circle class="sky-star" cx="516" cy="272" r="1.8" fill="#fef08a" />
-                        <!-- Destellos en cruz -->
-                        <path class="sky-star" d="M132 54 L134 62 L142 64 L134 66 L132 74 L130 66 L122 64 L130 62 Z" fill="#fef9c3" />
-                        <path class="sky-star" d="M418 106 L419.5 112 L425.5 113.5 L419.5 115 L418 121 L416.5 115 L410.5 113.5 L416.5 112 Z" fill="#fde68a" />
-                    </g>
-
-                    <!-- Resplandor detrás del árbol -->
-                    <ellipse class="tree-back-glow" cx="280" cy="340" rx="235" ry="255" fill="url(#treeGlowBg)" />
-
-                    <!-- Colina nevada y pie de árbol -->
-                    <g aria-hidden="true">
-                        <ellipse cx="280" cy="624" rx="268" ry="48" fill="url(#snowHillGrad)" opacity="0.96" />
-                        <ellipse cx="165" cy="634" rx="145" ry="28" fill="#ffffff" opacity="0.55" />
-                        <ellipse cx="395" cy="636" rx="140" ry="26" fill="#e0f2fe" opacity="0.65" />
-                        <!-- Falda de terciopelo rojo con ribete dorado -->
-                        <ellipse cx="280" cy="592" rx="152" ry="27" fill="url(#skirtGrad)" stroke="#fbbf24" stroke-width="3" />
-                        <ellipse cx="280" cy="591" rx="138" ry="21" fill="none" stroke="#fef08a" stroke-width="1.3" stroke-dasharray="6 6" opacity="0.82" />
-                        <!-- Sombra suave bajo el árbol -->
-                        <ellipse cx="280" cy="586" rx="95" ry="15" fill="#0f172a" opacity="0.34" />
-                    </g>
-
-                    <!-- Tronco de cedro -->
-                    <g aria-hidden="true">
-                        <path d="M 255 516 L 305 516 L 314 588 Q 280 598 246 588 Z" fill="url(#trunkGrad)" />
-                        <path d="M 268 522 L 264 586 M 284 522 L 285 588 M 297 526 L 301 584" stroke="#9a5b32" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
-                        <path d="M 255 516 L 305 516 L 307 540 Q 280 550 253 540 Z" fill="#051a0f" opacity="0.55" />
-                    </g>
-
-                    <!-- 6 niveles esculpidos de ramas de pino con nieve y profundidad -->
-                    <g id="treeCanopy" aria-hidden="true">
-                        <!-- Nivel 6 (Base) -->
-                        <path d="M 280 398 C 226 426, 146 468, 64 510 Q 96 530, 126 518 Q 154 540, 192 524 Q 234 546, 280 532 Q 326 546, 368 524 Q 406 540, 434 518 Q 464 530, 496 510 C 414 468, 334 426, 280 398 Z" fill="url(#pineDeep)" />
-                        <path d="M 280 404 C 234 434, 174 472, 118 506 Q 168 524, 218 514 Q 250 532, 280 520 Q 310 532, 342 514 Q 392 524, 442 506 C 386 472, 326 434, 280 404 Z" fill="url(#pineHighlight)" />
-                        <path d="M 70 509 Q 96 526, 124 516 M 156 528 Q 174 536, 192 523 M 368 523 Q 388 536, 408 526 M 436 516 Q 464 526, 490 509" fill="none" stroke="url(#snowTipGrad)" stroke-width="5" stroke-linecap="round" />
-
-                        <!-- Sombra + Nivel 5 -->
-                        <path d="M 280 338 C 232 366, 164 408, 94 450 Q 124 470, 152 458 Q 182 480, 218 464 Q 250 484, 280 472 Q 310 484, 342 464 Q 378 480, 408 458 Q 436 470, 466 450 C 396 408, 328 366, 280 338 Z" fill="#031a0f" opacity="0.45" />
-                        <path d="M 280 328 C 232 356, 164 398, 94 440 Q 124 460, 152 448 Q 182 470, 218 454 Q 250 474, 280 462 Q 310 474, 342 454 Q 378 470, 408 448 Q 436 460, 466 440 C 396 398, 328 356, 280 328 Z" fill="url(#pineLush)" />
-                        <path d="M 280 334 C 240 362, 186 398, 140 434 Q 186 454, 232 444 Q 258 460, 280 450 Q 302 460, 328 444 Q 374 454, 420 434 C 374 398, 320 362, 280 334 Z" fill="url(#pineHighlight)" />
-                        <path d="M 100 440 Q 126 456, 150 446 M 248 464 Q 280 472, 312 464 M 410 446 Q 434 456, 460 440" fill="none" stroke="url(#snowTipGrad)" stroke-width="4.5" stroke-linecap="round" />
-
-                        <!-- Sombra + Nivel 4 -->
-                        <path d="M 280 274 C 238 302, 180 344, 124 384 Q 152 402, 178 390 Q 206 410, 238 396 Q 260 414, 280 404 Q 300 414, 322 396 Q 354 410, 382 390 Q 408 402, 436 384 C 380 344, 322 302, 280 274 Z" fill="#031a0f" opacity="0.44" />
-                        <path d="M 280 264 C 238 292, 180 334, 124 374 Q 152 392, 178 380 Q 206 400, 238 386 Q 260 404, 280 394 Q 300 404, 322 386 Q 354 400, 382 380 Q 408 392, 436 374 C 380 334, 322 292, 280 264 Z" fill="url(#pineDeep)" />
-                        <path d="M 280 270 C 244 298, 198 334, 162 368 Q 202 386, 240 378 Q 262 392, 280 384 Q 298 392, 320 378 Q 358 386, 398 368 C 362 334, 316 298, 280 270 Z" fill="url(#pineHighlight)" />
-                        <path d="M 130 374 Q 154 388, 176 378 M 384 378 Q 406 388, 430 374" fill="none" stroke="url(#snowTipGrad)" stroke-width="4.2" stroke-linecap="round" />
-
-                        <!-- Sombra + Nivel 3 -->
-                        <path d="M 280 215 C 246 241, 198 281, 156 317 Q 182 335, 206 323 Q 234 343, 280 331 Q 326 343, 354 323 Q 378 335, 404 317 C 362 281, 314 241, 280 215 Z" fill="#031a0f" opacity="0.42" />
-                        <path d="M 280 206 C 246 232, 198 272, 156 308 Q 182 326, 206 314 Q 234 334, 280 322 Q 326 334, 354 314 Q 378 326, 404 308 C 362 272, 314 232, 280 206 Z" fill="url(#pineLush)" />
-                        <path d="M 280 212 C 252 238, 216 272, 188 302 Q 224 318, 280 310 Q 336 318, 372 302 C 344 272, 308 238, 280 212 Z" fill="url(#pineHighlight)" />
-                        <path d="M 162 308 Q 184 322, 204 312 M 356 312 Q 376 322, 398 308" fill="none" stroke="url(#snowTipGrad)" stroke-width="4" stroke-linecap="round" />
-
-                        <!-- Sombra + Nivel 2 -->
-                        <path d="M 280 163 C 252 187, 218 223, 190 255 Q 214 271, 238 261 Q 260 277, 280 267 Q 300 277, 322 261 Q 346 271, 370 255 C 342 223, 308 187, 280 163 Z" fill="#031a0f" opacity="0.4" />
-                        <path d="M 280 154 C 252 178, 218 214, 190 246 Q 214 262, 238 252 Q 260 268, 280 258 Q 300 268, 322 252 Q 346 262, 370 246 C 342 214, 308 178, 280 154 Z" fill="url(#pineDeep)" />
-                        <path d="M 280 160 C 258 184, 232 214, 212 242 Q 246 256, 280 248 Q 314 256, 348 242 C 328 214, 302 184, 280 160 Z" fill="url(#pineHighlight)" />
-                        <path d="M 196 246 Q 216 258, 236 250 M 324 250 Q 344 258, 364 246" fill="none" stroke="url(#snowTipGrad)" stroke-width="3.6" stroke-linecap="round" />
-
-                        <!-- Sombra + Nivel 1 (Cima) -->
-                        <path d="M 280 112 C 262 136, 240 166, 224 194 Q 244 208, 262 200 Q 280 214, 298 200 Q 316 208, 336 194 C 320 166, 298 136, 280 112 Z" fill="#031a0f" opacity="0.38" />
-                        <path d="M 280 104 C 262 128, 240 158, 224 186 Q 244 200, 262 192 Q 280 206, 298 192 Q 316 200, 336 186 C 320 158, 298 128, 280 104 Z" fill="url(#pineLush)" />
-                        <path d="M 280 110 C 268 132, 252 158, 240 182 Q 260 194, 280 188 Q 300 194, 320 182 C 308 158, 292 132, 280 110 Z" fill="url(#pineHighlight)" />
-                        <path d="M 230 186 Q 246 196, 260 190 M 300 190 Q 314 196, 330 186" fill="none" stroke="url(#snowTipGrad)" stroke-width="3.2" stroke-linecap="round" />
-                    </g>
-
-                    <!-- Guirnaldas doradas brillantes -->
-                    <g aria-hidden="true">
-                        <path d="M 234 180 Q 280 208 326 182" fill="none" stroke="url(#garlandGold)" stroke-width="4.2" stroke-linecap="round" opacity="0.92" />
-                        <path class="tree-garland-shimmer" d="M 234 180 Q 280 208 326 182" fill="none" stroke="#fffbeb" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 12" />
-
-                        <path d="M 198 242 Q 282 282 362 244" fill="none" stroke="url(#garlandGold)" stroke-width="4.6" stroke-linecap="round" opacity="0.92" />
-                        <path class="tree-garland-shimmer" d="M 198 242 Q 282 282 362 244" fill="none" stroke="#fffbeb" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 12" />
-
-                        <path d="M 164 306 Q 282 356 396 308" fill="none" stroke="url(#garlandGold)" stroke-width="5" stroke-linecap="round" opacity="0.92" />
-                        <path class="tree-garland-shimmer" d="M 164 306 Q 282 356 396 308" fill="none" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 12" />
-
-                        <path d="M 132 374 Q 282 432 428 376" fill="none" stroke="url(#garlandGold)" stroke-width="5.2" stroke-linecap="round" opacity="0.92" />
-                        <path class="tree-garland-shimmer" d="M 132 374 Q 282 432 428 376" fill="none" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 12" />
-
-                        <path d="M 102 444 Q 282 512 458 446" fill="none" stroke="url(#garlandGold)" stroke-width="5.6" stroke-linecap="round" opacity="0.92" />
-                        <path class="tree-garland-shimmer" d="M 102 444 Q 282 512 458 446" fill="none" stroke="#fffbeb" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 14" />
-                    </g>
-
-                    <!-- Zona clicable en ramas para colgar adornos propios -->
-                    <path id="treeDropZone" class="tree-drop-zone" d="M 280 112 L 336 186 L 370 246 L 404 308 L 436 374 L 466 440 L 492 512 Q 280 544 68 512 L 94 440 L 124 374 L 156 308 L 190 246 L 224 186 Z" />
-
-                    <!-- Serie de 38 luces LED (poblada dinámicamente por christmas-tree.js) -->
-                    <g id="treeLightsLayer"></g>
-
-                    <!-- Adornos clásicos artesanales pre-colgados (interactivos) -->
-                    <g id="treeBaseOrnaments">
-                        <!-- Nivel 1 -->
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="✨ Estrella de Nochebuena" data-ornament-msg="Que la calidez de estas fiestas ilumine tu mesa y la de toda tu familia." transform="translate(262, 162)">
-                            <rect x="-3" y="-12" width="6" height="5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="10" fill="url(#baubleRed)" />
-                            <path d="M -5 -3 A 6 6 0 0 1 1 -6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🔔 Campana de Posada" data-ornament-msg="En Nextlalpan las posadas saben mejor con pollo recién rostizado." transform="translate(302, 168)">
-                            <rect x="-3" y="-11" width="6" height="4.5" rx="1.5" fill="#fef08a" />
-                            <circle cx="0" cy="0" r="9" fill="url(#baubleGold)" />
-                            <path d="M -4 -3 A 5 5 0 0 1 1 -5.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.78" />
-                        </g>
-
-                        <!-- Nivel 2 -->
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="💎 Esfera Invernal" data-ornament-msg="Brindemos por un fin de año lleno de salud, unión y buenos momentos." transform="translate(230, 224)">
-                            <rect x="-3.5" y="-14" width="7" height="5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="11.5" fill="url(#baubleSapphire)" />
-                            <path d="M -5.5 -3.5 A 7 7 0 0 1 1.5 -7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🍗 Medallón Secreto Los Gavilanes" data-ornament-msg="¡Encontraste el adorno secreto del sabor! Pollo doradito y piernas de pavo listas para tu cena." transform="translate(284, 232)">
-                            <rect x="-4" y="-17" width="8" height="5.5" rx="1.5" fill="#fef08a" />
-                            <circle cx="0" cy="0" r="14.5" fill="url(#baubleGold)" stroke="#fef9c3" stroke-width="1.6" />
-                            <text x="0" y="5" text-anchor="middle" font-size="15">🍗</text>
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❤️ Esfera Rubí" data-ornament-msg="Gracias por elegirnos todo el año en Santa Ana Nextlalpan." transform="translate(332, 226)">
-                            <rect x="-3.5" y="-13" width="7" height="5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="11" fill="url(#baubleRed)" />
-                            <path d="M -5 -3.5 A 6.5 6.5 0 0 1 1.5 -6.5" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" opacity="0.72" />
-                        </g>
-
-                        <!-- Nivel 3 -->
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🤍 Esfera Perla Nevada" data-ornament-msg="Tortillas calientitas recién hechas para acompañar cada bocado navideño." transform="translate(198, 294)">
-                            <rect x="-3.5" y="-14" width="7" height="5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="12" fill="url(#baublePearl)" />
-                            <path d="M -6 -3.5 A 7 7 0 0 1 1.5 -7.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.88" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🎄 Esfera de Tradición" data-ornament-msg="¡Aunque haya obras en Av. Juárez, seguimos abiertos y llevamos tu pedido hasta tu puerta!" transform="translate(260, 298)">
-                            <rect x="-4" y="-15" width="8" height="5.5" rx="1.5" fill="#fef08a" />
-                            <circle cx="0" cy="0" r="13" fill="url(#baubleRed)" />
-                            <path d="M -6.5 -4 A 8 8 0 0 1 2 -8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="💚 Esfera Esmeralda" data-ornament-msg="¡Pide tus piernas de pavo con tiempo para Nochebuena y Año Nuevo!" transform="translate(324, 294)">
-                            <rect x="-3.5" y="-14" width="7" height="5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="12" fill="url(#baubleEmerald)" />
-                            <path d="M -5.5 -4 A 7 7 0 0 1 1.5 -7.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="✨ Esfera Dorada" data-ornament-msg="Que nunca falten las risas, el cariño y un buen plato compartido." transform="translate(368, 290)">
-                            <rect x="-3.5" y="-13" width="7" height="5" rx="1.5" fill="#fef08a" />
-                            <circle cx="0" cy="0" r="11" fill="url(#baubleGold)" />
-                            <path d="M -5 -3 A 6.5 6.5 0 0 1 1.5 -6.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.78" />
-                        </g>
-
-                        <!-- Nivel 4 -->
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🔔 Campana de Fin de Año" data-ornament-msg="¡Felices fiestas! Que el nuevo año llegue lleno de bendiciones." transform="translate(166, 362)">
-                            <rect x="-4" y="-15" width="8" height="5.5" rx="1.5" fill="#fef08a" />
-                            <circle cx="0" cy="0" r="13" fill="url(#baubleGold)" />
-                            <path d="M -6 -4 A 8 8 0 0 1 2 -8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.78" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❄️ Esfera Azul Nochebuena" data-ornament-msg="Rápido, calientito y con el sazón casero que ya conoces." transform="translate(238, 368)">
-                            <rect x="-4" y="-15" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="13" fill="url(#baubleSapphire)" />
-                            <path d="M -6 -4 A 8 8 0 0 1 2 -8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❤️ Esfera Festiva" data-ornament-msg="¡Los pescuesos rostizados son el antojo favorito para botanear en posadas!" transform="translate(316, 370)">
-                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="13.5" fill="url(#baubleRed)" />
-                            <path d="M -6.5 -4 A 8 8 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🤍 Esfera de Nieve" data-ornament-msg="Toca cualquier rama del árbol para colgar tus propios adornos." transform="translate(392, 360)">
-                            <rect x="-4" y="-15" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="12.5" fill="url(#baublePearl)" />
-                            <path d="M -6 -4 A 7.5 7.5 0 0 1 2 -7.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.88" />
-                        </g>
-
-                        <!-- Nivel 5 y 6 -->
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❤️ Esfera Mayor" data-ornament-msg="Todo el equipo de Rosticería Los Gavilanes te desea una Feliz Navidad." transform="translate(136, 434)">
-                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="14" fill="url(#baubleRed)" />
-                            <path d="M -6.5 -4 A 8.5 8.5 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="💚 Esfera del Pino" data-ornament-msg="Haz clic en los 3 regalos al pie del árbol para abrir tus sorpresas." transform="translate(216, 444)">
-                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fef08a" />
-                            <circle cx="0" cy="0" r="13.5" fill="url(#baubleEmerald)" />
-                            <path d="M -6.5 -4 A 8 8 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="✨ Esfera Real Dorada" data-ornament-msg="Prueba el botón Show de Luces para ver el árbol cobrar vida." transform="translate(348, 446)">
-                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fef08a" />
-                            <circle cx="0" cy="0" r="14" fill="url(#baubleGold)" />
-                            <path d="M -6.5 -4 A 8.5 8.5 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="💎 Esfera Zafiro" data-ornament-msg="¿Ya activaste la música navideña? Las luces en modo Al Ritmo bailan con ella." transform="translate(422, 434)">
-                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="13.5" fill="url(#baubleSapphire)" />
-                            <path d="M -6.5 -4 A 8 8 0 0 1 2 -8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="🦃 Esfera de la Cena" data-ornament-msg="Nuestras piernas de pavo son la estrella de la cena navideña." transform="translate(174, 502)">
-                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fef08a" />
-                            <circle cx="0" cy="0" r="14" fill="url(#baubleGold)" />
-                            <path d="M -6.5 -4 A 8.5 8.5 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
-                        </g>
-                        <g class="tree-ornament" tabindex="0" role="button" data-ornament-title="❤️ Esfera Nochebuena" data-ornament-msg="¡Servicio a domicilio rápido y calientito en Santa Ana Nextlalpan!" transform="translate(388, 502)">
-                            <rect x="-4" y="-16" width="8" height="5.5" rx="1.5" fill="#fbbf24" />
-                            <circle cx="0" cy="0" r="14" fill="url(#baubleRed)" />
-                            <path d="M -6.5 -4 A 8.5 8.5 0 0 1 2 -8.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
-                        </g>
-                    </g>
-
-                    <!-- Capa dinámica de adornos colgados por el visitante -->
-                    <g id="treeUserOrnaments"></g>
-
-                    <!-- Estrella radiante de la punta (interactiva) -->
-                    <g id="treeStar" class="tree-star-group" tabindex="0" role="button" aria-label="Tocar la estrella dorada del árbol para pedir un deseo navideño" transform="translate(280, 86)">
-                        <circle class="star-focus-ring" cx="0" cy="0" r="44" fill="none" stroke="#facc15" stroke-width="3" stroke-dasharray="6 4" />
-                        <circle class="tree-star-rays" cx="0" cy="0" r="54" fill="url(#starAuraGrad)" />
-                        <g class="tree-star-rays" opacity="0.65">
-                            <line x1="0" y1="-54" x2="0" y2="54" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round" />
-                            <line x1="-54" y1="0" x2="54" y2="0" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round" />
-                            <line x1="-36" y1="-36" x2="36" y2="36" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round" />
-                            <line x1="36" y1="-36" x2="-36" y2="36" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round" />
-                        </g>
-                        <g class="tree-star-body">
-                            <!-- Estrella principal de 5 puntas con bisel 3D -->
-                            <polygon points="0,-34 9,-11 33,-10 14,5 21,29 0,15 -21,29 -14,5 -33,-10 -9,-11" fill="url(#starFacetLight)" stroke="#fffbeb" stroke-width="1.4" stroke-linejoin="round" />
-                            <polygon points="0,-34 9,-11 0,0" fill="#fffef2" opacity="0.9" />
-                            <polygon points="0,0 33,-10 14,5" fill="url(#starFacetDark)" opacity="0.55" />
-                            <polygon points="0,0 21,29 0,15" fill="url(#starFacetDark)" opacity="0.62" />
-                            <polygon points="0,0 -21,29 -14,5" fill="#fffbeb" opacity="0.35" />
-                            <circle cx="0" cy="0" r="5.5" fill="#fffef2" />
-                        </g>
-                        <circle cx="0" cy="0" r="44" fill="transparent" />
-                    </g>
-
-                    <!-- 3 Regalos navideños abribles al pie del árbol -->
-                    <g id="treeGiftsLayer">
-                        <!-- Regalo 1 (Izquierda: Rojo con lazo dorado) -->
-                        <g id="gift1" class="tree-gift" tabindex="0" role="button" data-gift-id="1" aria-label="Abrir regalo navideño rojo" transform="translate(106, 548)">
-                            <ellipse cx="37" cy="60" rx="40" ry="8" fill="#0f172a" opacity="0.35" />
-                            <ellipse class="gift-inner-glow" cx="37" cy="4" rx="34" ry="24" fill="url(#giftOpenGlow)" />
-                            <!-- Caja base -->
-                            <rect x="4" y="14" width="66" height="44" rx="6" fill="url(#giftRedBox)" stroke="#7f1d1d" stroke-width="1.2" />
-                            <rect x="31" y="14" width="12" height="44" fill="url(#ribbonGoldGrad)" />
-                            <!-- Tapa animada -->
-                            <g class="gift-lid">
-                                <rect x="0" y="4" width="74" height="14" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
-                                <rect x="31" y="4" width="12" height="14" fill="url(#ribbonGoldGrad)" />
-                                <path d="M 37 4 C 24 -12, 10 -4, 24 4 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1" />
-                                <path d="M 37 4 C 50 -12, 64 -4, 50 4 Z" fill="#fde047" stroke="#b45309" stroke-width="1" />
-                                <circle cx="37" cy="4" r="4.2" fill="#fef08a" stroke="#b45309" stroke-width="1" />
-                            </g>
-                        </g>
-
-                        <!-- Regalo 2 (Centro: Dorado con lazo rojo) -->
-                        <g id="gift2" class="tree-gift" tabindex="0" role="button" data-gift-id="2" aria-label="Abrir regalo navideño dorado" transform="translate(248, 572)">
-                            <ellipse cx="32" cy="50" rx="35" ry="7" fill="#0f172a" opacity="0.35" />
-                            <ellipse class="gift-inner-glow" cx="32" cy="2" rx="30" ry="22" fill="url(#giftOpenGlow)" />
-                            <rect x="3" y="12" width="58" height="36" rx="5" fill="url(#giftGoldBox)" stroke="#92400e" stroke-width="1.2" />
-                            <rect x="26.5" y="12" width="11" height="36" fill="url(#ribbonCrimsonGrad)" />
-                            <g class="gift-lid">
-                                <rect x="0" y="3" width="64" height="12" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
-                                <rect x="26.5" y="3" width="11" height="12" fill="url(#ribbonCrimsonGrad)" />
-                                <path d="M 32 3 C 20 -11, 8 -3, 21 3 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1" />
-                                <path d="M 32 3 C 44 -11, 56 -3, 43 3 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1" />
-                                <circle cx="32" cy="3" r="3.8" fill="#fca5a5" stroke="#7f1d1d" stroke-width="1" />
-                            </g>
-                        </g>
-
-                        <!-- Regalo 3 (Derecha: Verde esmeralda con lazo rojo y dorado) -->
-                        <g id="gift3" class="tree-gift" tabindex="0" role="button" data-gift-id="3" aria-label="Abrir regalo navideño verde" transform="translate(376, 546)">
-                            <ellipse cx="38" cy="62" rx="42" ry="8.5" fill="#0f172a" opacity="0.35" />
-                            <ellipse class="gift-inner-glow" cx="38" cy="4" rx="36" ry="26" fill="url(#giftOpenGlow)" />
-                            <rect x="4" y="15" width="68" height="45" rx="6" fill="url(#giftGreenBox)" stroke="#052e16" stroke-width="1.2" />
-                            <rect x="32" y="15" width="12" height="45" fill="url(#ribbonCrimsonGrad)" />
-                            <rect x="35" y="15" width="6" height="45" fill="url(#ribbonGoldGrad)" opacity="0.65" />
-                            <g class="gift-lid">
-                                <rect x="0" y="4" width="76" height="14" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.2" />
-                                <rect x="32" y="4" width="12" height="14" fill="url(#ribbonCrimsonGrad)" />
-                                <path d="M 38 4 C 24 -12, 10 -4, 24 4 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1" />
-                                <path d="M 38 4 C 52 -12, 66 -4, 52 4 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1" />
-                                <circle cx="38" cy="4" r="4.2" fill="#fbbf24" stroke="#7f1d1d" stroke-width="1" />
-                            </g>
-                        </g>
-                    </g>
-                </svg>
-
-                <!-- Tarjeta flotante de mensajes, deseos y sorpresas -->
-                <div class="tree-toast" id="treeToast" role="status" aria-live="polite">
-                    <div class="tree-toast-body">
-                        <span class="tree-toast-icon" id="treeToastIcon" aria-hidden="true">🎄</span>
-                        <div>
-                            <div class="tree-toast-title" id="treeToastTitle">¡Bienvenido al Árbol de Los Gavilanes!</div>
-                            <div class="tree-toast-text" id="treeToastText">Toca la estrella, abre los regalos o cuelga tus propios adornos.</div>
-                        </div>
-                    </div>
-                    <div class="tree-toast-actions">
-                        <a href="tel:+525589675290" class="tree-toast-cta" id="treeToastLink">☎️ Llamar</a>
-                        <button type="button" class="tree-toast-cta" id="treeToastAction">🎵 Encender Posada</button>
-                        <button type="button" class="tree-toast-close" id="treeToastClose" aria-label="Cerrar mensaje">✕</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Panel interactivo de control y decoración -->
-            <div class="tree-panel">
-                <div class="tree-panel-header">
-                    <span class="tree-kicker">🎄 Experiencia Navideña Interactiva</span>
-                    <h2 id="tree-section-title">El Árbol de Navidad de Los Gavilanes</h2>
-                    <p class="tree-panel-subtitle">
-                        Cambia las luces, lanza un show navideño, abre los regalos sorpresa o <strong>toca las ramas del árbol para colgar tus propios adornos</strong>.
-                    </p>
-                </div>
-
-                <!-- Cuenta regresiva dinámica -->
-                <div class="tree-countdown-box" id="treeCountdownBox">
-                    <div class="tree-countdown-label" id="treeCountdownLabel">⏳ Cuenta regresiva para Navidad</div>
-                    <div class="tree-countdown-grid" id="treeCountdownGrid">
-                        <div class="tree-countdown-cell">
-                            <span class="tree-countdown-num" id="cdDays">00</span>
-                            <span class="tree-countdown-unit">Días</span>
-                        </div>
-                        <div class="tree-countdown-cell">
-                            <span class="tree-countdown-num" id="cdHours">00</span>
-                            <span class="tree-countdown-unit">Horas</span>
-                        </div>
-                        <div class="tree-countdown-cell">
-                            <span class="tree-countdown-num" id="cdMins">00</span>
-                            <span class="tree-countdown-unit">Min</span>
-                        </div>
-                        <div class="tree-countdown-cell">
-                            <span class="tree-countdown-num" id="cdSecs">00</span>
-                            <span class="tree-countdown-unit">Seg</span>
-                        </div>
-                    </div>
-                    <div class="tree-countdown-celebration" id="treeCountdownCelebration"></div>
-                </div>
-
-                <!-- Controles de iluminación -->
-                <div class="tree-control-block">
-                    <div class="tree-control-title-row">
-                        <span class="tree-control-title">💡 Luces y Ambiente</span>
-                        <span class="tree-counter-badge" id="treeModeLabel">Modo: Cálido</span>
-                    </div>
-                    <div class="tree-mode-grid" role="group" aria-label="Modos de luces navideñas">
-                        <button type="button" class="tree-btn is-active" data-light-mode="warm" aria-pressed="true">✨ Cálido</button>
-                        <button type="button" class="tree-btn" data-light-mode="posada" aria-pressed="false">🌈 Posada</button>
-                        <button type="button" class="tree-btn" data-light-mode="winter" aria-pressed="false">❄️ Invierno</button>
-                        <button type="button" class="tree-btn" data-light-mode="rhythm" aria-pressed="false">🎵 Al ritmo</button>
-                    </div>
-                    <div class="tree-action-row">
-                        <button type="button" class="tree-btn tree-btn-power" id="treePowerBtn" aria-pressed="true">🔌 Apagar luces</button>
-                        <button type="button" class="tree-btn tree-btn-show" id="treeShowBtn">🎇 Show de Luces</button>
-                    </div>
-                </div>
-
-                <!-- Taller de decoración interactiva -->
-                <div class="tree-control-block">
-                    <div class="tree-control-title-row">
-                        <span class="tree-control-title">🎀 Decora el Árbol</span>
-                        <span class="tree-counter-badge" id="ornamentCountBadge">0 adornos tuyos</span>
-                    </div>
-                    <div class="ornament-palette" role="group" aria-label="Elegir adorno para colgar en el árbol">
-                        <button type="button" class="ornament-pick is-selected" data-pick="red" aria-pressed="true"><span class="pick-emoji">🔴</span>Roja</button>
-                        <button type="button" class="ornament-pick" data-pick="gold" aria-pressed="false"><span class="pick-emoji">🟡</span>Dorada</button>
-                        <button type="button" class="ornament-pick" data-pick="sapphire" aria-pressed="false"><span class="pick-emoji">💎</span>Zafiro</button>
-                        <button type="button" class="ornament-pick" data-pick="star" aria-pressed="false"><span class="pick-emoji">⭐</span>Estrella</button>
-                        <button type="button" class="ornament-pick" data-pick="snow" aria-pressed="false"><span class="pick-emoji">❄️</span>Copo</button>
-                        <button type="button" class="ornament-pick" data-pick="bell" aria-pressed="false"><span class="pick-emoji">🔔</span>Campana</button>
-                        <button type="button" class="ornament-pick" data-pick="candy" aria-pressed="false"><span class="pick-emoji">🍬</span>Bastón</button>
-                        <button type="button" class="ornament-pick" data-pick="chicken" aria-pressed="false"><span class="pick-emoji">🍗</span>Gavilán</button>
-                    </div>
-                    <div class="tree-mini-actions">
-                        <span class="tree-mini-hint">👆 Toca las ramas para colgar</span>
-                        <div class="tree-mini-btns">
-                            <button type="button" class="tree-btn tree-btn-subtle" id="treeUndoBtn" disabled>↩️ Deshacer</button>
-                            <button type="button" class="tree-btn tree-btn-subtle" id="treeClearBtn" disabled>🧹 Limpiar</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Progreso de regalos sorpresa -->
-                <div class="tree-gifts-tracker" id="treeGiftsTracker">
-                    <span class="tree-gifts-tracker-text" id="treeGiftsText">🎁 Regalos sorpresa por abrir: 0 / 3</span>
-                    <span class="tree-gifts-dots" aria-hidden="true">
-                        <span class="gift-dot" data-gift-dot="1">🎁</span>
-                        <span class="gift-dot" data-gift-dot="2">🎁</span>
-                        <span class="gift-dot" data-gift-dot="3">🎁</span>
-                    </span>
-                </div>
-            </div>
-        </div>
-    </section>
     <main class="content-section">
         <div class="info-grid">
             <div class="info-item">
@@ -1174,7 +893,7 @@
             <div class="map-container">
                 <iframe
                     src="https://maps.google.com/maps?q=Rosticería+Los+Gavilanes,+Av.+Juárez,+Central,+Nextlalpan&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                    allowfullscreen="" loading="lazy" title="Ubicación de Rosticería Los Gavilanes">
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer" title="Ubicación de Rosticería Los Gavilanes">
                 </iframe>
             </div>
         </div>
@@ -1300,6 +1019,6 @@
 
     tryAutoplay();
 })();
-</script><script src="christmas-tree.js" defer></script></body>
+</script></body>
 
 </html>
