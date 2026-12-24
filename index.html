@@ -806,6 +806,32 @@
         @media(prefers-reduced-motion:reduce) {
             .music-toggle.is-playing { animation: none; }
         }
+
+        /* Acumulación de nieve inferior y duende limpiador con pala */
+        .snow-elf-stage {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 920;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        :root[data-december="on"] .snow-elf-stage {
+            display: block;
+        }
+        .snow-elf-canvas {
+            display: block;
+            width: 100%;
+            pointer-events: none;
+        }
+        .snow-elf-safe-probe {
+            position: absolute;
+            height: 0;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            pointer-events: none;
+        }
 </style>
 <script>try{if(localStorage.getItem('gavilanes-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><script>document.documentElement.dataset.december='on';</script></head>
 
@@ -1019,6 +1045,6 @@
 
     tryAutoplay();
 })();
-</script></body>
+</script><script src="snow-elf.js" defer></script></body>
 
 </html>
