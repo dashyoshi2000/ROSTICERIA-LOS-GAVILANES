@@ -15,14 +15,6 @@
     <meta name="apple-mobile-web-app-title" content="Los Gavilanes">
     <meta name="format-detection" content="telephone=no">
     <link rel="icon" href="favicon.ico" sizes="any">
-    <meta name="theme-color" content="#991b1b" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b1612" media="(prefers-color-scheme: dark)">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Los Gavilanes">
-    <meta name="format-detection" content="telephone=no">
-    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -832,6 +824,273 @@
             padding-bottom: env(safe-area-inset-bottom, 0px);
             pointer-events: none;
         }
+
+        /* ==========================================================================
+           Temática Año Nuevo 2027 + Fuegos Artificiales (sin quitar nada existente)
+           ========================================================================== */
+        .newyear-fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 910;
+            pointer-events: none;
+        }
+
+        :root[data-december="on"] .december-ribbon {
+            background: linear-gradient(90deg, #7f1d1d 0%, #1e1b4b 28%, #92400e 50%, #14532d 74%, #7f1d1d 100%);
+            border-top-color: #fde047;
+            border-bottom-color: #fbbf24;
+        }
+
+        :root[data-december="on"] .glass-card {
+            border: 2px solid rgba(251, 191, 36, 0.72);
+            box-shadow: 0 18px 52px rgba(20, 40, 29, 0.34), 0 0 28px rgba(251, 191, 36, 0.2);
+        }
+
+        :root[data-december="on"] .badge {
+            background: linear-gradient(135deg, #1e1b4b, #991b1b 55%, #b45309);
+            color: #fef9c3;
+            border: 1.5px solid #fde047;
+            box-shadow: 0 4px 14px rgba(180, 83, 9, 0.3);
+        }
+
+        .newyear-banner {
+            display: none;
+            width: min(1160px, calc(100% - 40px));
+            max-width: 1160px;
+            margin: clamp(22px, 3.6vw, 38px) auto 0;
+            padding: clamp(20px, 3vw, 30px) clamp(18px, 3.2vw, 34px);
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 14% 22%, rgba(251, 191, 36, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 76%, rgba(239, 68, 68, 0.2) 0%, transparent 48%),
+                linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #450a0a 100%);
+            border: 2px solid #fbbf24;
+            color: #fffbeb;
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.26), inset 0 0 24px rgba(251, 191, 36, 0.1);
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        :root[data-december="on"] .newyear-banner {
+            display: flex;
+        }
+
+        .newyear-banner-info {
+            flex: 1 1 320px;
+            min-width: 0;
+        }
+
+        .newyear-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 13px;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid rgba(254, 240, 138, 0.65);
+            color: #fef08a;
+            font-size: clamp(0.76rem, 1.35vw, 0.86rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .newyear-banner-info h2 {
+            font-size: clamp(1.38rem, 2.6vw, 1.95rem);
+            line-height: 1.2;
+            color: #fef9c3;
+            margin-bottom: 6px;
+            text-wrap: balance;
+        }
+
+        .newyear-banner-info p {
+            font-size: clamp(0.95rem, 1.55vw, 1.05rem);
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .newyear-countdown-box {
+            flex: 0 1 auto;
+            min-width: 260px;
+        }
+
+        .newyear-countdown-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fde68a;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .newyear-countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(56px, 1fr));
+            gap: 8px;
+        }
+
+        .newyear-countdown-cell {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(254, 240, 138, 0.42);
+            border-radius: 14px;
+            padding: 9px 6px;
+            text-align: center;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .newyear-countdown-num {
+            display: block;
+            font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .newyear-countdown-unit {
+            display: block;
+            font-size: 0.7rem;
+            color: #fde68a;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 3px;
+        }
+
+        .newyear-celebration-msg {
+            display: none;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #fef08a;
+            text-align: center;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(254, 240, 138, 0.5);
+            line-height: 1.4;
+        }
+
+        .newyear-countdown-box.is-celebrating .newyear-countdown-grid {
+            display: none;
+        }
+
+        .newyear-countdown-box.is-celebrating .newyear-celebration-msg {
+            display: block;
+        }
+
+        .newyear-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ny-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1.5px solid #fde047;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .ny-btn:active {
+            transform: scale(0.97);
+        }
+
+        .ny-btn:focus-visible {
+            outline: 3px solid #facc15;
+            outline-offset: 3px;
+        }
+
+        .ny-btn-launch {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #450a0a;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+        }
+
+        .ny-btn-toggle {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fef9c3;
+            border-color: rgba(254, 240, 138, 0.55);
+            font-weight: 700;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .ny-btn-launch:hover {
+                background: linear-gradient(135deg, #fde047, #fbbf24);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(251, 191, 36, 0.45);
+            }
+
+            .ny-btn-toggle:hover {
+                background: rgba(255, 255, 255, 0.22);
+                transform: translateY(-2px);
+            }
+        }
+
+        :root[data-theme="dark"][data-december="on"] .newyear-banner {
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 26px rgba(251, 191, 36, 0.12);
+        }
+
+        @media (max-width: 900px) {
+            .newyear-banner {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .newyear-countdown-box {
+                min-width: 0;
+                width: 100%;
+                max-width: 420px;
+                margin: 0 auto;
+            }
+
+            .newyear-actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .newyear-banner {
+                width: calc(100% - 28px);
+                margin-top: 20px;
+                padding: 18px 15px;
+                border-radius: 20px;
+            }
+
+            .newyear-countdown-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .newyear-actions {
+                width: 100%;
+            }
+
+            .ny-btn-launch {
+                flex: 1 1 190px;
+            }
+
+            .ny-btn-toggle {
+                flex: 1 1 120px;
+            }
+        }
 </style>
 <script>try{if(localStorage.getItem('gavilanes-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><script>document.documentElement.dataset.december='on';</script></head>
 
@@ -855,24 +1114,58 @@
             <span class="light-bulb" style="--bulb-color:#22c55e"></span>
             <span class="light-bulb" style="--bulb-color:#38bdf8"></span>
         </div>
-        <div class="december-decoration" aria-hidden="true"><span>🎄</span><span>❄️</span><span>⭐</span><span>🔔</span><span>🎁</span><span>🎄</span></div>
+        <div class="december-decoration" aria-hidden="true"><span>🎆</span><span>🥂</span><span>🎄</span><span>❄️</span><span>✨</span><span>🎇</span></div>
         <div class="glass-card">
-            <span class="badge">🎄 Temporada de Diciembre • Posadas y Navidad ✨</span>
+            <span class="badge">🎆 Especial de Año Nuevo 2027 • Fin de Año y Fiestas 🥂✨</span>
             <h1>Los Gavilanes</h1>
             <div class="rating">
                 ⭐⭐⭐⭐ 4.3 (80 reseñas)
             </div>
             <p class="description">
-                Rosticería &quot;Los Gavilanes&quot; — Sabor, tradición y calidez para tus posadas, cenas navideñas y reuniones de fin de año
+                Rosticería &quot;Los Gavilanes&quot; — Sabor, tradición y calidez para tu cena de Año Nuevo 2027, brindis y reuniones de fin de año en familia
             </p>
             <div class="hero-cta-actions">
-                <a href="#menu" class="cta-button">🍗 Ver menú navideño</a>
+                <a href="#menu" class="cta-button">🍗 Ver menú de Año Nuevo</a>
                 <a href="https://maps.app.goo.gl/VkP6N3KNesrVycSb7" target="_blank" rel="noopener noreferrer" class="cta-button cta-maps">📍 Ver en Maps</a>
             </div>
         </div>
     </header>
 
-    <div class="december-ribbon">🎄 ¡Felices Fiestas en Los Gavilanes! Pollo rostizado y piernas de pavo doraditas para tus posadas, Nochebuena y cenas de diciembre ✨🔔</div>
+    <div class="december-ribbon">🎆 ¡Feliz Año Nuevo 2027 en Los Gavilanes! Pollo rostizado y piernas de pavo doraditas para tu cena de Fin de Año, brindis y celebraciones en familia 🥂✨</div>
+
+    <section class="newyear-banner" aria-labelledby="newyearBannerTitle">
+        <div class="newyear-banner-info">
+            <span class="newyear-kicker">🥂 Celebración de Año Nuevo 2027 ✨</span>
+            <h2 id="newyearBannerTitle">🎆 ¡Recibamos el Año Nuevo 2027 juntos!</h2>
+            <p>Disfruta los fuegos artificiales en pantalla y celebra con nuestro delicioso pollo rostizado y piernas de pavo.</p>
+        </div>
+        <div class="newyear-countdown-box" id="newyearCountdownBox">
+            <div class="newyear-countdown-label" id="newyearCountdownLabel">⏳ Cuenta regresiva para Año Nuevo 2027</div>
+            <div class="newyear-countdown-grid">
+                <div class="newyear-countdown-cell">
+                    <span class="newyear-countdown-num" id="nyDays">00</span>
+                    <span class="newyear-countdown-unit">Días</span>
+                </div>
+                <div class="newyear-countdown-cell">
+                    <span class="newyear-countdown-num" id="nyHours">00</span>
+                    <span class="newyear-countdown-unit">Horas</span>
+                </div>
+                <div class="newyear-countdown-cell">
+                    <span class="newyear-countdown-num" id="nyMins">00</span>
+                    <span class="newyear-countdown-unit">Min</span>
+                </div>
+                <div class="newyear-countdown-cell">
+                    <span class="newyear-countdown-num" id="nySecs">00</span>
+                    <span class="newyear-countdown-unit">Seg</span>
+                </div>
+            </div>
+            <div class="newyear-celebration-msg" id="newyearCelebrationMsg"></div>
+        </div>
+        <div class="newyear-actions">
+            <button type="button" id="launchFireworksBtn" class="ny-btn ny-btn-launch">🎆 ¡Lanzar fuegos!</button>
+            <button type="button" id="toggleFireworksBtn" class="ny-btn ny-btn-toggle" aria-pressed="true">✨ Fuegos: Sí</button>
+        </div>
+    </section>
     <aside class="road-notice" aria-labelledby="road-notice-title">
         <div class="road-notice-icon" aria-hidden="true">📢</div>
         <div>
@@ -928,38 +1221,39 @@
     <!-- Sección de productos -->
     <section class="products-section" id="menu">
         <div class="products-inner">
-            <h2 class="products-title">🎄 Nuestros Productos</h2>
-            <p class="products-subtitle">El sabor tradicional que reúne a la familia en posadas y fiestas de diciembre</p>
+            <h2 class="products-title">🎆 Nuestros Productos</h2>
+            <p class="products-subtitle">El sabor tradicional que reúne a la familia para despedir el año y celebrar Año Nuevo 2027</p>
 
             <div class="december-promo-banner">
                 <div class="december-promo-content">
-                    <span class="december-promo-tag">🎄 Especiales de Diciembre • Posadas y Fin de Año</span>
-                    <h3>✨ ¡Arma tu cena navideña y posadas sin complicarte!</h3>
-                    <p>Para tus posadas, Nochebuena, Navidad y reuniones de fin de año, consiente a los tuyos con nuestro pollo recién rostizado y nuestras tradicionales piernas de pavo.</p>
+                    <span class="december-promo-tag">🥂 Especial de Año Nuevo 2027 • Fin de Año y Celebraciones 🎆</span>
+                    <h3>✨ ¡Arma tu cena de Año Nuevo 2027 sin complicarte!</h3>
+                    <p>Para despedir el año, tu cena de Fin de Año, el brindis de Año Nuevo y reuniones familiares, consiente a los tuyos con nuestro pollo recién rostizado y nuestras tradicionales piernas de pavo.</p>
                     <div class="december-promo-highlights">
                         <span class="december-promo-pill">🍗 Pollo dorado al punto</span>
                         <span class="december-promo-pill">🦃 Piernas de pavo para la cena</span>
+                        <span class="december-promo-pill">🥂 Listo para el brindis 2027</span>
                         <span class="december-promo-pill">🛵 Envío rápido a domicilio</span>
                     </div>
                 </div>
-                <a href="tel:+525589675290" class="december-promo-cta">☎️ Haz tu pedido navideño</a>
+                <a href="tel:+525589675290" class="december-promo-cta">☎️ Haz tu pedido de Año Nuevo</a>
             </div>
 
             <div class="products-grid">
                 <div class="product-card seasonal-star">
-                    <span class="seasonal-tag">🎄 Ideal para posadas</span>
+                    <span class="seasonal-tag">🎆 Ideal para Fin de Año</span>
                     <div class="product-emoji">🍗</div>
                     <h3>Pollo Rostizado</h3>
                     <p>Entero, medio o por pieza. Jugoso y dorado al punto.</p>
                 </div>
                 <div class="product-card seasonal-star">
-                    <span class="seasonal-tag">⭐ Estrella de Navidad</span>
+                    <span class="seasonal-tag">🥂 Estrella de Año Nuevo</span>
                     <div class="product-emoji">🦃</div>
                     <h3>Piernas de Pavo</h3>
                     <p>Grandes, sabrosas y perfectas para compartir en familia.</p>
                 </div>
                 <div class="product-card">
-                    <span class="seasonal-tag">🔔 Clásico para botanear</span>
+                    <span class="seasonal-tag">✨ Clásico para botanear</span>
                     <div class="product-emoji">🍖</div>
                     <h3>Pescuesos</h3>
                     <p>Una delicia rostizada, ideal para botanear o acompañar.</p>
@@ -985,7 +1279,7 @@
 
     <footer>
         <div class="footer-logo">Rosticería Los Gavilanes</div>
-        &copy; 2026 Todos los derechos reservados. ¡Felices Fiestas! 🎄✨
+        &copy; 2026–2027 Todos los derechos reservados. ¡Feliz Año Nuevo 2027! 🎆🥂✨
     </footer>
 
 <script>
@@ -1045,6 +1339,6 @@
 
     tryAutoplay();
 })();
-</script><script src="snow-elf.js" defer></script></body>
+</script><script src="snow-elf.js" defer></script><script src="newyear-fireworks.js" defer></script></body>
 
 </html>

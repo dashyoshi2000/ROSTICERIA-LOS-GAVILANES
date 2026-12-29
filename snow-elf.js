@@ -284,9 +284,9 @@
         const count = Math.max(8, Math.round(baseCount * (0.45 + fill * 0.7)));
         for (let i = 0; i < count; i++) {
             const isChunk = i % 3 === 0;
-            // Lanza la nieve hacia arriba y hacia adelante/fuera en arco parabólico realista
-            const speedX = dir * (48 + Math.random() * 92);
-            const speedY = -(115 + Math.random() * 105);
+            // Lanza la nieve con impulso ágil hacia arriba y adelante en arco parabólico
+            const speedX = dir * (70 + Math.random() * 115);
+            const speedY = -(135 + Math.random() * 115);
             tossedChunks.push({
                 x: bladeX + (Math.random() - 0.5) * 12 * elfScale,
                 y: bladeY - 4 - Math.random() * 8 * elfScale,
@@ -294,7 +294,7 @@
                 vy: speedY,
                 r: isChunk ? (2.8 + Math.random() * 2.6) * elfScale : (1.5 + Math.random() * 1.6) * elfScale,
                 alpha: 0.96,
-                decay: 0.85 + Math.random() * 0.45
+                decay: 1.0 + Math.random() * 0.5
             });
         }
         const cap = isCompact ? 75 : 140;
@@ -368,13 +368,13 @@
 
         const groundY = getGroundY();
         const bladeOffset = getBladeOffsetX();
-        const walkSpeed = (isCompact ? 68 : 96) * elfScale;
+        const walkSpeed = (isCompact ? 148 : 210) * elfScale;
 
-        // Vaho frío al respirar mientras trabaja
+        // Vaho frío al respirar mientras trabaja rápido
         elf.breathTimer -= dt;
         if (elf.breathTimer <= 0 && elf.x > 10 && elf.x < canvasW - 10) {
             spawnBreathPuff();
-            elf.breathTimer = 1.6 + Math.random() * 1.1;
+            elf.breathTimer = 0.95 + Math.random() * 0.65;
         }
 
         if (elf.phase === 'push') {
@@ -382,12 +382,12 @@
             const colAtBlade = Math.max(0, Math.min(cols - 1, Math.round(bladeX / COL_STEP)));
             const snowDepth = heights[colAtBlade] || 0;
 
-            // Si la nieve es más profunda, empuja con algo más de esfuerzo (velocidad ligeramente menor)
-            const resistance = snowDepth > TRACE_SNOW + 3 ? 0.78 : 1.05;
+            // Empuja con agilidad y paso rápido a través de la nieve
+            const resistance = snowDepth > TRACE_SNOW + 3 ? 0.88 : 1.12;
             const step = walkSpeed * resistance * dt;
             elf.x += elf.dir * step;
-            elf.walkCycle += dt * (snowDepth > TRACE_SNOW + 3 ? 8.5 : 10.5);
-            elf.lean += ((snowDepth > TRACE_SNOW + 3 ? 0.24 : 0.1) - elf.lean) * Math.min(1, dt * 8);
+            elf.walkCycle += dt * (snowDepth > TRACE_SNOW + 3 ? 16.5 : 19.5);
+            elf.lean += ((snowDepth > TRACE_SNOW + 3 ? 0.25 : 0.12) - elf.lean) * Math.min(1, dt * 12);
 
             const newBladeX = elf.x + elf.dir * bladeOffset;
             const removed = clearSnowUnderBlade(elf.prevBladeX, newBladeX);
@@ -395,20 +395,20 @@
 
             if (removed > 0.2) {
                 elf.pushDist += step;
-                // Capacidad lógica de la pala proporcional a la altura máxima de nieve
-                const scoopCapacity = Math.max(140, maxSnowH * (isCompact ? 8 : 11));
+                // Capacidad mayor para barrer tramos largos con menos pausas
+                const scoopCapacity = Math.max(190, maxSnowH * (isCompact ? 11 : 15));
                 elf.scoopFill = Math.min(1, elf.scoopFill + removed / scoopCapacity);
 
-                if (Math.random() < 0.45) {
-                    spawnShovelScrapeSparks(newBladeX, groundY, elf.dir, Math.min(2, removed / 15));
+                if (Math.random() < 0.55) {
+                    spawnShovelScrapeSparks(newBladeX, groundY, elf.dir, Math.min(2.5, removed / 14));
                 }
             }
 
-            // Cuando la pala se llena o ha empujado un tramo con nieve, hace el movimiento de aventar la nieve
-            const maxPushDist = (isCompact ? 76 : 118) * elfScale;
+            // Cuando la pala se llena o completa un tramo ágil, avienta la nieve rápido
+            const maxPushDist = (isCompact ? 115 : 195) * elfScale;
             const reachedFarEdge = elf.dir === 1 ? newBladeX >= canvasW + 4 : newBladeX <= -4;
 
-            if ((elf.scoopFill >= 0.85 || (elf.scoopFill >= 0.28 && elf.pushDist >= maxPushDist)) && !reachedFarEdge) {
+            if ((elf.scoopFill >= 0.88 || (elf.scoopFill >= 0.3 && elf.pushDist >= maxPushDist)) && !reachedFarEdge) {
                 elf.phase = 'toss';
                 elf.tossProgress = 0;
                 elf.tossLaunched = false;
@@ -424,14 +424,17 @@
                 }
             }
         } else if (elf.phase === 'toss') {
-            // Duración ágil de levantamiento y lanzamiento de pala (~0.46s)
-            elf.tossProgress += dt / 0.46;
+            // Lanzamiento súper ágil y fluido (~0.26s)
+            elf.tossProgress += dt / 0.26;
             const p = Math.min(1, elf.tossProgress);
+            if (p < 0.45) {
+                elf.x += elf.dir * walkSpeed * 0.16 * dt;
+            }
             const targetLean = p < 0.45 ? 0.26 - p * 0.78 : -0.09 + (p - 0.45) * 0.4;
-            elf.lean += (targetLean - elf.lean) * Math.min(1, dt * 14);
+            elf.lean += (targetLean - elf.lean) * Math.min(1, dt * 18);
 
             // En el punto más alto del impulso lanza los trozos de nieve al aire
-            if (!elf.tossLaunched && p >= 0.46) {
+            if (!elf.tossLaunched && p >= 0.44) {
                 elf.tossLaunched = true;
                 const launchX = elf.x + elf.dir * (38 * elfScale);
                 const launchY = groundY - 26 * elfScale;
@@ -444,10 +447,10 @@
                 elf.phase = hasSnowAhead() ? 'push' : 'exit';
             }
         } else if (elf.phase === 'exit') {
-            // Camina alegremente hacia afuera tras dejar todo limpio
-            elf.x += elf.dir * walkSpeed * 1.15 * dt;
-            elf.walkCycle += dt * 11.5;
-            elf.lean += (0.06 - elf.lean) * Math.min(1, dt * 8);
+            // Sale trotando alegremente tras dejar todo limpio
+            elf.x += elf.dir * walkSpeed * 1.35 * dt;
+            elf.walkCycle += dt * 21;
+            elf.lean += (0.08 - elf.lean) * Math.min(1, dt * 12);
 
             // Limpia cualquier copo rezagado en la orilla
             const newBladeX = elf.x + elf.dir * bladeOffset;
